@@ -2436,13 +2436,13 @@ var qrcode = function() {
 /* --- 库结束 --- */
 /* ==================== 数据层 ==================== */
 var KEY = "sxw_member_ledger_v1";
-var CURRENT_V = 14;
+var CURRENT_V = 16;
 var state = load();
 
 function blank(){
   return {
     v: CURRENT_V, clinic: "苏小卫口腔诊所", clinicAddr: "凤翔区盛世秦都步行街", clinicTel: "15829872808",
-    cashbackRate: 20, referralRate: 10, referralMode: "year12", maxRedeemPct: 50,
+    cashbackRate: 20, referralRate: 8, referralMode: "year12", maxRedeemPct: 40,
     annualCap: 0, expiryMonths: 24, capPerTxn: 3000,
     nextNo: 1, members: [], grants: [], txns: []
   };
@@ -2496,6 +2496,20 @@ function migrate(s){
     if (!s.clinic || s.clinic === "苏小卫口腔") s.clinic = "苏小卫口腔诊所";
     if (s.clinicAddr === undefined) s.clinicAddr = "凤翔区盛世秦都步行街";
     if (s.clinicTel === undefined) s.clinicTel = "15829872808";
+  }
+  if (fromV < 15){
+    /* v15：转介 8% / 单笔抵扣 40%（封顶 3000、24 个月不变）；
+       规则一 推荐人与被推荐人禁止互相授权；规则二 用他人授权抵扣的这笔不计入转介基数 */
+    s.cashbackRate = 20;
+    s.referralRate = 8;
+    s.maxRedeemPct = 40;
+    if (s.capPerTxn === undefined || s.capPerTxn > 3000) s.capPerTxn = 3000;
+    s.expiryMonths = 24;
+  }
+  if (fromV < 16){
+    /* v16：改为家庭共享，取消“授权代付”；只保留主账号权益金池 */
+    (s.members || []).forEach(function(m){ if (!m.subs) m.subs = []; });
+    s.grants = [];
   }
   if (fromV < CURRENT_V) s.v = CURRENT_V;
   if (!s.grants) s.grants = [];
@@ -2770,8 +2784,34 @@ function setRef(memberId, refInput, refTail){
 }
 
 /* ==================== 授权代付 ==================== */
-function grantsFrom(id){ return state.grants.filter(function(g){ return g.fromId === id && g.active; }); }
-function grantsTo(id){ return state.grants.filter(function(g){ return g.toId === id && g.active; }); }
+function grantsFrom(id){ return []; }
+function grantsTo(id){ return []; }
+function subsOf(m){ return (m && m.subs) ? m.subs : []; }
+function subName(m, usedBy){
+  if (!usedBy || usedBy === "self") return "";
+  var s = null; subsOf(m).forEach(function(x){ if (x.id === usedBy) s = x; });
+  return s ? s.name : "";
+}
+function addSub(memberId, name, rel){
+  var m = byId(memberId);
+  if (!m) return {ok:false, msg:"会员不存在"};
+  name = String(name||"").trim(); rel = String(rel||"亲属").trim();
+  if (!name) return {ok:false, msg:"请填写家庭成员姓名"};
+  if (!m.subs) m.subs = [];
+  if (m.subs.length >= 5) return {ok:false, msg:"一个主账号最多 5 位家庭成员"};
+  var dup = null; m.subs.forEach(function(x){ if (x.name === name) dup = x; });
+  if (dup) return {ok:false, msg:"已经有同名的家庭成员"};
+  var seq = m.subs.length + 1;
+  var sub = {id:uid(), no:m.no + "-" + (seq < 10 ? "0" : "") + seq, name:name, rel:rel, createdAt:Date.now()};
+  m.subs.push(sub); save();
+  return {ok:true, sub:sub};
+}
+function removeSub(memberId, subId){
+  var m = byId(memberId);
+  if (!m || !m.subs) return {ok:false, msg:"会员不存在"};
+  m.subs = m.subs.filter(function(x){ return x.id !== subId; });
+  save(); return {ok:true};
+}
 function grantAvail(g){
   var from = byId(g.fromId);
   if (!from) return 0;
@@ -2793,11 +2833,11 @@ function shareInfoFor(memberId){
   return {self:self, list:list, total:total};
 }
 function addGrant(fromId, toInput, limitCents){
-  var from = byId(fromId);
-  if (!from) return {ok:false, msg:"会员不存在"};
-  var to = byNoOrPhone(toInput);
-  if (!to) return {ok:false, msg:"没找到「" + toInput + "」，请填对方会员号或手机号"};
-  if (to.id === from.id) return {ok:false, msg:"不能授权给自己"};
+  /* v16：授权代付已取消，改为家庭共享子账号 */
+  return {ok:false, msg:"已改为家庭共享：请在会员页「＋ 添加家庭成员」，未登记的人不能用你的权益金"};
+  /* 规则一：推荐人与被推荐人之间禁止互相授权，堵住“用别人的钱刷自己的返利” */
+  if (from.refBy === to.id || to.refBy === from.id)
+    return {ok:false, msg:"推荐人与被推荐人不能互为家庭成员"};
   var exist = null;
   state.grants.forEach(function(g){ if (g.fromId === from.id && g.toId === to.id && g.active) exist = g; });
   if (exist){
@@ -2837,37 +2877,23 @@ function commitSpend(memberId, item, amountCents, redeemWant, src){
   purgeExpired();
   var cap = Math.floor(amountCents * state.maxRedeemPct / 100);
   if (state.capPerTxn > 0) cap = Math.min(cap, yuan(state.capPerTxn));
-  var info = shareInfoFor(memberId);
-  var srcObj = null, avail = info.self;
-  if (src && src !== "self"){
-    info.list.forEach(function(x){ if ("g:" + x.grantId === src) srcObj = x; });
-    avail = srcObj ? srcObj.avail : 0;
+  /* v16：家庭共享——只能从本主账号的权益金池扣，使用者从已登记的家庭成员里选 */
+  var usedBy = src && String(src).indexOf("u:") === 0 ? String(src).slice(2) : (src === "self" ? "self" : (src || "self"));
+  var usedName = subName(m, usedBy);
+  if (usedBy !== "self" && !usedName){
+    return {ok:false, msg:"这个人不在家庭成员里，不能使用本账号权益金"};
   }
+  var avail = balOf(m);
   var want = Math.max(0, Math.min(redeemWant || 0, cap, avail));
   var redeemTotal = 0, used = [];
 
   if (want > 0){
-    if (!srcObj){
-      var selfUse = redeemFrom(m, want);
-      if (selfUse > 0){
-        addTxn(m, "redeem", -selfUse, "健康权益金抵扣 · " + item);
-        redeemTotal = selfUse;
-        used.push({fromId:m.id, name:m.name, amount:selfUse, self:true});
-      }
-    } else {
-      var from = byId(srcObj.fromId);
-      if (from){
-        var real = redeemFrom(from, want);
-        if (real > 0){
-          var g = null;
-          for (var j=0;j<state.grants.length;j++){ if (state.grants[j].id === srcObj.grantId) g = state.grants[j]; }
-          if (g) g.used = (g.used||0) + real;
-          addTxn(from, "share_out", -real, "为 " + m.name + "（" + m.no + "）代付 · " + item, {toMemberId:m.id});
-          addTxn(m, "share_in", 0, "使用 " + from.name + "（" + from.no + "）的权益金 " + money(real) + " 元 · " + item, {fromMemberId:from.id});
-          redeemTotal = real;
-          used.push({fromId:from.id, name:from.name, amount:real, self:false});
-        }
-      }
+    var selfUse = redeemFrom(m, want);
+    if (selfUse > 0){
+      addTxn(m, "redeem", -selfUse, "权益金抵扣 · " + item + (usedName ? "（" + usedName + " 使用）" : "（本人使用）"),
+        {usedBy:usedBy, usedByName:usedName || m.name, poolNo:m.no});
+      redeemTotal = selfUse;
+      used.push({fromId:m.id, name:usedName || m.name, amount:selfUse, self:true});
     }
   }
   m.spentTotal += amountCents;
@@ -2883,21 +2909,22 @@ function commitSpend(memberId, item, amountCents, redeemWant, src){
   var cbWant = Math.round(cash * state.cashbackRate / 100);
   var cb = grantCredit(m, cbWant, "cashback", "消费回馈 " + state.cashbackRate + "% → 健康权益金");
 
-  /* 转介绍 5%（默认：新客到院后 12 个月内） */
+  /* 转介绍 8%（新客到院后 12 个月内）；规则二：用他人授权权益金抵扣的这笔，不计入转介基数 */
   var reward = 0, ref = null, skipped = false, refCapped = false;
+  var refBase = cash;
+  if (usedBy !== "self") refBase = 0;  /* 家庭共享：家庭成员使用主账号权益金抵扣的这笔，不计入转介基数 */
   if (m.refBy){
     ref = byId(m.refBy);
     if (ref){
-      if (!refWindowOk(m)){
+      if (!refWindowOk(m) || refBase <= 0){
         skipped = true;
       } else {
-        var rwWant = Math.round(cash * state.referralRate / 100);
+        var rwWant = Math.round(refBase * state.referralRate / 100);
         var rg = grantCredit(ref, rwWant, "referral",
-          "转介绍奖励 · " + m.name + " 实付 " + money(cash) + " 元（第 " + monthsLeft(refWindowEnd(m)) + " 个月在奖励期内）",
+          "转介绍奖励 · " + m.name + " 实付 " + money(refBase) + " 元（第 " + monthsLeft(refWindowEnd(m)) + " 个月在奖励期内）",
           {fromMemberId:m.id});
         reward = rg.granted;
         refCapped = rg.capped;
-        if (reward === 0 && rwWant > 0) skipped = false;
       }
     }
   }
@@ -2963,7 +2990,7 @@ function renderPay(){
       '<div class="avatar">' + esc(m.name.slice(0,1)) + '</div>' +
       '<div class="li-main"><div class="n">' + esc(m.name) +
         (m.refBy ? '<span class="tag">有推荐人</span>' : '') +
-        (extra > 0 ? '<span class="tag gold">可代付' + money(extra) + '</span>' : '') +
+        (subsOf(m).length ? '<span class="tag gold">家庭 ' + subsOf(m).length + ' 人</span>' : '') +
       '</div><div class="d">' + esc(m.no) + ' · ' + esc(m.phone) + '</div></div>' +
       '<div class="li-right"><div class="b">' + money(balOf(m)) + '</div><div class="t">权益金</div></div></li>';
   });
@@ -2980,8 +3007,8 @@ function renderPay(){
       '<div class="kv">' +
         '<div class="k">当前会员</div><div class="v"><b>' + esc(sel.name) + '</b> ' + esc(sel.no) + '</div>' +
         '<div class="k">本人权益金</div><div class="v"><b>' + money(info.self) + ' 元</b></div>' +
-        (info.list.length ? '<div class="k">可用他人授权</div><div class="v">' +
-            info.list.map(function(x){ return esc(x.name) + " " + money(x.avail); }).join("、") + ' 元</div>' : '') +
+        (subsOf(sel).length ? '<div class="k">家庭成员</div><div class="v">' +
+            subsOf(sel).map(function(x){ return esc(x.name) + "（" + esc(x.rel) + "）"; }).join("、") + ' 可共享本池</div>' : '') +
         (soon.amt > 0 ? '<div class="k" style="color:#b45309">30 天内到期</div><div class="v" style="color:#b45309">' +
             money(soon.amt) + ' 元（' + dateOnly(soon.at) + '）</div>' : '') +
         (sel.refBy && byId(sel.refBy) ? '<div class="k">推荐人</div><div class="v">' + esc(byId(sel.refBy).name) + ' ' + esc(byId(sel.refBy).no) + '</div>' : '') +
@@ -2991,7 +3018,7 @@ function renderPay(){
       '<option>种植</option><option>正畸</option><option>儿牙涂氟</option><option>牙周治疗</option><option>修复（烤瓷/全瓷）</option><option>其他</option></datalist>' +
       '<label>消费金额（元）</label><input type="number" id="payAmount" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="' + esc(payAmountText) + '">' +
       '<label>使用健康权益金抵扣（元，最多抵本次消费的 ' + state.maxRedeemPct + '%' + (state.capPerTxn > 0 ? '、单笔封顶 ' + money(yuan(state.capPerTxn)) + ' 元' : '') + '）</label><input type="number" id="payRedeem" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="' + esc(payRedeemText) + '">' +
-      '<label>抵扣来源（只能用一个人的余额，不叠加）</label><select id="paySrc">' + srcOptions(info) + '</select>' +
+      '<label>使用者（本人 / 已登记的家庭成员，只能从本账号余额扣）</label><select id="paySrc">' + subOptions(sel) + '</select>' +
       '<div class="calc" id="payCalc"></div>' +
       '<div class="row" style="margin-top:12px"><button class="btn gray" data-act="newMember">＋ 新会员</button>' +
       '<button class="btn" data-act="confirmSpend" style="flex:2">确认收款并记账</button></div></div>';
@@ -3006,7 +3033,7 @@ function renderPay(){
   var ssel = document.getElementById("paySrc");
   if (ssel && info){
     var stillOk = false;
-    info.list.forEach(function(x){ if ("g:" + x.grantId === paySrc) stillOk = true; });
+    subsOf(sel).forEach(function(x){ if ("u:" + x.id === paySrc) stillOk = true; });
     if (paySrc !== "self" && !stillOk) paySrc = "self";
     ssel.value = paySrc;
     ssel.onchange = function(){ paySrc = this.value; updateCalc(); };
@@ -3023,10 +3050,10 @@ function renderPay(){
   });
   updateCalc();
 }
-function srcOptions(info){
-  var h = '<option value="self">本人 ' + money(info.self) + ' 元</option>';
-  info.list.forEach(function(x){
-    h += '<option value="g:' + x.grantId + '">' + esc(x.name) + '（授权）' + money(x.avail) + ' 元</option>';
+function subOptions(m){
+  var h = '<option value="self">本人（' + esc(m.name) + '）余额 ' + money(balOf(m)) + ' 元</option>';
+  subsOf(m).forEach(function(x){
+    h += '<option value="u:' + x.id + '">' + esc(x.name) + '（' + esc(x.rel) + '）共享 ' + money(balOf(m)) + ' 元</option>';
   });
   return h;
 }
@@ -3038,10 +3065,11 @@ function updateCalc(){
   var info = sel ? shareInfoFor(sel.id) : {self:0, list:[], total:0};
   var cap = Math.floor(amount * state.maxRedeemPct / 100);
   if (state.capPerTxn > 0) cap = Math.min(cap, yuan(state.capPerTxn));
-  var srcObj = null, avail = info.self;
+  var avail = info.self;
+  var usedSub = null;
   if (paySrc && paySrc !== "self"){
-    info.list.forEach(function(x){ if ("g:" + x.grantId === paySrc) srcObj = x; });
-    if (srcObj) avail = srcObj.avail; else paySrc = "self";
+    subsOf(sel).forEach(function(x){ if ("u:" + x.id === paySrc) usedSub = x; });
+    if (!usedSub) paySrc = "self";
   }
   var redeem = Math.min(yuan(payRedeemText || 0), cap, avail);
   var cash = Math.max(0, amount - redeem);
@@ -3050,8 +3078,8 @@ function updateCalc(){
   var rw = ref ? Math.round(cash * state.referralRate / 100) : 0;
   var srcLine = "";
   if (redeem > 0){
-    if (paySrc === "self") srcLine = '<div class="sub">来源：本人余额 ' + money(info.self) + '（仅此一个账户，不叠加）</div>';
-    else if (srcObj) srcLine = '<div class="sub">来源：' + esc(srcObj.name) + '（授权）可用 ' + money(srcObj.avail) + '（仅此一个账户，不叠加）</div>';
+    srcLine = '<div class="sub">使用者：' + (usedSub ? esc(usedSub.name) + '（' + esc(usedSub.rel) + '，家庭成员）' : '本人') +
+      ' · 从主账号余额扣 ' + money(redeem) + '，剩 ' + money(Math.max(0, info.self - redeem)) + '</div>';
   }
   var refLine = "";
   if (ref){
@@ -3088,7 +3116,7 @@ function renderMembers(){
     });
     html += '</ul>';
   }
-  html += '</div><div class="footer-note">点会员看权益金明细（含到期日）、授权代付、转介绍奖励期</div>';
+  html += '</div><div class="footer-note">点会员看权益金明细（含到期日）、家庭成员、转介绍奖励期</div>';
   view.innerHTML = html;
   var el = document.getElementById("mSearch");
   if (el) el.oninput = function(){ memberQuery = this.value; renderMembers(); };
@@ -3140,20 +3168,17 @@ function openMember(id){
     if (cs.length > 8) h += '<div class="hint">仅显示最近 8 笔，完整明细见导出的流水。</div>';
   }
 
-  h += '<h4>我的权益金授权给谁用</h4>';
-  if (!outG.length) h += '<div class="hint" style="margin:0">还没授权。可授权家人（如父母、孩子）用自己的权益金抵扣。</div>';
-  else {
-    outG.forEach(function(g){
-      var to = byId(g.toId);
-      var limitTxt = g.limit > 0 ? ("限额 " + money(g.limit) + "，已用 " + money(g.used||0)) : "不限额度";
-      h += '<div class="gitem"><div><div>' + esc(to ? to.name : "已删除会员") + ' <span class="tag gold">可代付</span></div>' +
-        '<div class="m">' + limitTxt + ' · 当前可扣 ' + money(grantAvail(g)) + '</div></div>' +
-        '<button class="btn gray small" data-act="revokeGrant" data-id="' + g.id + '" data-mid="' + m.id + '">撤销</button></div>';
-    });
-  }
-  h += '<button class="btn ghost small" data-act="openGrant" data-id="' + m.id + '" style="margin-top:8px">＋ 授权给他人使用</button>';
+  h += '<h4>家庭成员（共享我的权益金）</h4>';
+  var mySubs = subsOf(m);
+  if (!mySubs.length) h += '<div class="hint" style="margin:0">还没有家庭成员。添加后，家人看牙时可以直接用你卡里的权益金；没添加的人不能用。</div>';
+  mySubs.forEach(function(x){
+    h += '<div class="gitem"><div><div>' + esc(x.name) + ' <span class="tag gold">' + esc(x.rel) + '</span></div>' +
+      '<div class="m">' + esc(x.no) + ' · 共享余额 ' + money(balOf(m)) + '</div></div>' +
+      '<button class="btn gray small" data-act="removeSub" data-id="' + x.id + '" data-mid="' + m.id + '">移除</button></div>';
+  });
+  h += '<button class="btn ghost small" data-act="openGrant" data-id="' + m.id + '" style="margin-top:8px">＋ 添加家庭成员</button>';
   if (inG.length){
-    h += '<h4>谁授权给我用</h4>';
+    h += '<h4>我加入的家庭</h4>';
     inG.forEach(function(g){
       var from = byId(g.fromId);
       h += '<div class="gitem"><div><div>' + esc(from ? from.name : "已删除会员") + '</div>' +
@@ -3250,7 +3275,7 @@ function renderCheck(){
       html += '<div class="wallet"><div class="lb">健康权益金余额</div>' +
         '<div class="big">' + money(balOf(m)) + '<span>元</span></div>' +
         '<div class="who">' + esc(m.name) + ' · ' + esc(m.no) + '</div>' +
-        '<div class="rule">仅限本店诊疗抵扣 · 可授权家人使用 · 余额实时可查' +
+        '<div class="rule">仅限本店诊疗抵扣 · 家庭成员共享 · 余额实时可查' +
           (state.expiryMonths > 0 ? ' · 有效期 ' + state.expiryMonths + ' 个月' : '') + '</div></div>';
       if (soon.amt > 0){
         html += '<div class="notice" style="margin:12px 0 0">其中 ' + money(soon.amt) + ' 元将在 ' +
@@ -3392,9 +3417,9 @@ function renderSettings(){
     '<p><b>2. 账户不设上限。</b>健康权益金账户不封顶，消费回馈与转介绍奖励都进这一个账户、按同一规则结算；如临时想控成本，可在设置里填基数，按“基数 × 已推荐新客数（最少 1 位）”封顶，超出部分不入账并留痕。</p>' +
     '<p><b>3. 有效期。</b>' + (state.expiryMonths > 0 ? '每笔入账 ' + state.expiryMonths + ' 个月后到期，先到期先扣，过期作废。' : '当前设为永久有效。') +
       '开卡时务必口头告知患者，卡片上也印了。</p>' +
-    '<p><b>4. 权益金怎么用。</b>不可提现、不可转让、不找零，只能在本门诊诊疗消费中抵扣；本人可用，也可授权给指定家人（孩子、父母）的消费抵扣。<b>一次消费只能用一个人的余额</b>——自己的和自己的、自己的和家人的，都不能合并叠加使用；余额不够抵扣的部分按现金结算。</p>' +
+    '<p><b>4. 权益金怎么用。</b>不可提现、不可转让、不找零，只能在本门诊诊疗消费中抵扣；本人可用；家人（配偶、父母、子女）加入你的“家庭成员”后，也可以共享你卡里的权益金。余额不够抵扣的部分按现金结算。</p>' +
     '<p><b>4.1 推荐关系锁定。</b>新客登记时绑定推荐人，需让患者报出推荐人手机号后四位核对，<b>绑定后不可更改</b>；如属录错，只能导出备份、改 JSON 后重新导入纠正。</p>' +
-    '<p><b>4.2 指定用户可查。</b>被授权人用他人权益金抵扣时，双方账户流水都会留痕：出让方记“为他人代付”，使用方记“使用他人权益金 + 金额 + 项目”。收款时需在「抵扣来源」里选定唯一一个账户，系统不做合并。</p>' +
+    '<p><b>4.2 流水可查。</b>家庭成员用主账号权益金抵扣时，流水会记下「谁用的」：使用者姓名、关系、扣前扣后余额、经办人和时间；导出 CSV 后可按成员逐笔核对。「使用者」实付部分返利到主账号。子账号只是使用者，无权益金。</p>' +
     '<p><b>5. 别做成预付卡。</b>本方案是“消费后回馈”，不收预付款，不涉及预付资金监管。若做“充 1000 送 200”，属于预付性质，需另定退款规则，风险明显变大。</p>' +
     '<p><b>6. 对外措辞。</b>写“会员消费回馈”“健康权益金”，不写“返现金”“介绍患者给提成”；只做一级转介绍，不做多级分销；不与具体诊疗项目、疗效绑定承诺。</p>' +
     '<p><b>7. 医保与廉洁底线。</b>医保结算部分不参与回馈与奖励；不因介绍患者给医务人员个人回扣（《医疗机构工作人员廉洁从业九项准则》明确禁止）。</p>' +
@@ -3457,11 +3482,11 @@ function adjustModal(id){
 }
 function grantModal(id){
   var m = byId(id);
-  showModal('<button class="close" data-act="closeModal">✕</button><h3>授权他人使用我的权益金</h3>' +
-    '<div class="hint" style="margin-top:0">授权后，对方在自己的诊疗消费中可抵扣我的权益金（常用于孩子、父母）。可随时撤销。</div>' +
-    '<label>对方会员号 / 手机号</label><input type="text" id="grTo" placeholder="如 20251215-0003">' +
-    '<label>限额（元，0 或留空 = 不限）</label><input type="number" id="grLimit" step="0.01" min="0" placeholder="如 500">' +
-    '<button class="btn block" data-act="submitGrant" data-id="' + id + '" style="margin-top:14px">确认授权</button>' +
+  showModal('<button class="close" data-act="closeModal">✕</button><h3>添加家庭成员</h3>' +
+    '<div class="hint" style="margin-top:0">添加后，家人看牙时可以直接用你卡里的权益金（共用同一个余额）；没添加的人不能用。只需填姓名和关系。</div>' +
+    '<label>姓名</label><input type="text" id="sbName" placeholder="如 张秀兰">' +
+    '<label>关系</label><select id="sbRel"><option>配偶</option><option>父亲</option><option>母亲</option><option>儿子</option><option>女儿</option><option>其他亲属</option></select>' +
+    '<button class="btn block" data-act="submitGrant" data-id="' + id + '" style="margin-top:14px">确认添加</button>' +
     '<div class="hint">建议设限额，避免一次被扣空。</div>');
 }
 
@@ -3548,7 +3573,7 @@ function drawCard(spec){
   g.fillText("本卡为会员身份凭证，不显示余额；权益金以门店系统记录为准", 68, 466);
 
   g.fillStyle = "rgba(255,255,255,0.62)"; g.font = "400 17px " + F;
-  g.fillText("仅限本店诊疗抵扣 · 不可提现 · 不可转让 · 可授权家人使用", 68, 512);
+  g.fillText("仅限本店诊疗抵扣 · 不可提现 · 不可转让 · 家庭成员共享", 68, 512);
   g.fillText("消费实付返 " + spec.cb + "% · 单笔最高抵扣 " + spec.cap + "%（封顶 " + money(yuan(spec.capTxn)) + " 元）· 有效期 " + spec.exp + " 个月", 68, 540);
 
   // 二维码
@@ -3629,7 +3654,7 @@ function printCard(id){
     '<div class="rule">· 消费实付按 ' + state.cashbackRate + '% 回馈，计入本卡<br>' +
     '· 老带新：朋友登记时报本卡编号，朋友 12 个月内的实付 ' + state.referralRate + '% 回馈给你<br>' +
     '· 权益金不可提现、不可转让、不找零<br>' +
-    '· 仅限本门诊诊疗消费抵扣，可授权家人使用<br>' +
+    '· 仅限本门诊诊疗消费抵扣，家庭成员共享使用<br>' +
     (state.expiryMonths > 0 ? '· 每笔入账 ' + state.expiryMonths + ' 个月内有效，先到期先扣<br>' : '') +
     (state.annualCap > 0 ? '· 年度回馈上限：每成功推荐 1 位新客 +' + money(yuan(state.annualCap)) + ' 元<br>' : '') +
     '· 单笔最多抵扣本次消费的 ' + state.maxRedeemPct + '%' + (state.capPerTxn > 0 ? '，单笔封顶 ' + money(yuan(state.capPerTxn)) + ' 元' : '') + '<br>' +
@@ -3733,13 +3758,17 @@ document.addEventListener("click", function(e){
     closeModal(); openMember(id); render(); return;
   }
   if (act === "submitGrant"){
-    var lim = yuan(document.getElementById("grLimit").value || 0);
-    if (lim < 0){ alert("限额不能为负"); return; }
-    var r4 = addGrant(id, document.getElementById("grTo").value, lim);
+    var r4 = addSub(id, document.getElementById("sbName").value, document.getElementById("sbRel").value);
     if (!r4.ok){ alert(r4.msg); return; }
     closeModal(); openMember(id); render();
-    alert("已授权给 " + r4.to.name + (r4.updated ? "（已更新限额）" : ""));
+    alert("已添加家庭成员：" + r4.sub.name + "（" + r4.sub.rel + "），编号 " + r4.sub.no);
     return;
+  }
+  if (act === "removeSub"){
+    var mid2 = el.getAttribute("data-mid");
+    var r5 = removeSub(mid2, id);
+    if (!r5.ok){ alert(r5.msg || "移除失败"); return; }
+    openMember(mid2); render(); return;
   }
   if (act === "confirmSpend"){
     if (!paySel){ alert("请先选择会员"); return; }
@@ -3810,7 +3839,7 @@ document.addEventListener("click", function(e){
   if (act === "exportTxnsCsv"){ exportTxnsCsv(); return; }
   if (act === "clearAll"){
     if (isRO()){ alert("本机为只读设备（查看用）：请到记账电脑上操作"); return; }
-    var t = prompt("这是不可恢复的操作。输入「清空」两个字确认删除全部会员、授权与流水：");
+    var t = prompt("这是不可恢复的操作。输入「清空」两个字确认删除全部会员、家庭成员与流水：");
     if (t !== "清空") return;
     state = blank(); save(); paySel = null; checkResult = null; render(); alert("已清空"); return;
   }
@@ -3827,7 +3856,7 @@ if (!state.members.length){
     showModal('<button class="close" data-act="closeModal">✕</button><h3>先登记第一位会员</h3>' +
       '<div class="doc"><p>流程三步：<b>登记会员 → 收款时点一下 → 权益金自动入账</b>。</p>' +
       '<p>本人实付回 ' + state.cashbackRate + '%；新客填了推荐人，TA 12 个月内的实付再回 ' + state.referralRate + '% 给老患者。</p>' +
-      '<p>权益金不可提现、仅限本店抵扣' + (state.expiryMonths > 0 ? '，' + state.expiryMonths + ' 个月未用会过期' : '') + '，也可授权给家人用。</p></div>' +
+      '<p>权益金不可提现、仅限本店抵扣' + (state.expiryMonths > 0 ? '，' + state.expiryMonths + ' 个月未用会过期' : '') + '；家人加入“家庭成员”后也能用。</p></div>' +
       '<button class="btn block" data-act="newMember">开始登记</button>');
   }, 300);
 }
@@ -3998,7 +4027,7 @@ function patientResult(m){
   box.innerHTML = '<div class="wallet"><div class="lb">健康权益金余额</div>' +
     '<div class="big">' + bal.toFixed(2) + '<span>元</span></div>' +
     '<div class="who">' + esc(m.name || "") + ' · ' + esc(m.no || "") + '</div>' +
-    '<div class="rule">仅限本店诊疗抵扣 · 可授权家人使用 · 余额实时可查</div></div>' +
+    '<div class="rule">仅限本店诊疗抵扣 · 家庭成员共享 · 余额实时可查</div></div>' +
     (soon > 0 ? '<div class="notice" style="margin-top:10px">其中 ' + soon.toFixed(2) + ' 元 30 天内到期，请尽快使用。</div>' : '') +
     '<div class="hint">如与前台不符，以门店台账为准。</div>';
 }
