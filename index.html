@@ -1,0 +1,4067 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>苏小卫口腔 · 健康权益金台账</title>
+<style>
+  :root{
+    --brand:#0f766e; --brand-dark:#0b5d57; --brand-light:#e6f4f1;
+    --ink:#15201e; --muted:#6b7a78; --line:#e3eae8; --bg:#f4f7f6;
+    --warn:#b45309; --warn-bg:#fef3e2; --ok:#15803d; --gold:#a16207; --gold-bg:#fdf6e3;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    background:var(--bg); color:var(--ink); font-size:15px; line-height:1.5; padding-bottom:80px;}
+  header{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;
+    padding:14px 16px 12px; box-shadow:0 2px 10px rgba(15,118,110,.25);}
+  header .brand{display:flex;align-items:baseline;gap:8px}
+  header h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.5px}
+  header .sub{font-size:12px;opacity:.85}
+  header .stats{display:flex;gap:16px;margin-top:10px;font-size:12px;opacity:.95}
+  header .stats b{font-size:16px;font-weight:700;margin-right:2px;font-variant-numeric:tabular-nums}
+  main{padding:14px 14px 26px;max-width:640px;margin:0 auto}
+  .card{background:#fff;border-radius:var(--radius);padding:14px 15px;box-shadow:0 1px 3px rgba(16,40,37,.06);margin-bottom:12px}
+  .card h2{font-size:14px;margin:0 0 10px;color:var(--muted);font-weight:600;letter-spacing:.3px}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input[type=text],input[type=tel],input[type=number],select,textarea{
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
+    font-size:16px;background:#fbfdfc;color:var(--ink);outline:none;font-family:inherit;}
+  input:focus,select:focus{border-color:var(--brand);background:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border:0;border-radius:11px;padding:12px 16px;font-size:15px;font-weight:600;
+    background:var(--brand);color:#fff;cursor:pointer;transition:.15s;font-family:inherit}
+  .btn:active{transform:scale(.985);background:var(--brand-dark)}
+  .btn.block{width:100%;padding:14px}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  .btn.gray{background:#eef3f2;color:#3d4b49}
+  .btn.small{padding:7px 11px;font-size:13px;border-radius:9px}
+  .btn.danger{background:#fff;color:#b91c1c;border:1px solid #f0c9c9}
+  .row{display:flex;gap:10px}
+  .row>*{flex:1}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .empty{text-align:center;color:var(--muted);font-size:13px;padding:26px 0}
+  .list{list-style:none;margin:0;padding:0}
+  .list li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .list li:last-child{border-bottom:0}
+  .avatar{width:38px;height:38px;border-radius:50%;background:var(--brand-light);color:var(--brand-dark);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:0 0 38px}
+  .li-main{flex:1;min-width:0}
+  .li-main .n{font-weight:600;font-size:15px}
+  .li-main .d{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .li-right{text-align:right;font-size:13px}
+  .li-right .b{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+  .li-right .t{font-size:11px;color:var(--muted)}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;background:var(--brand-light);color:var(--brand-dark);margin-left:4px}
+  .tag.gray{background:#eef2f1;color:#5c6b69}
+  .tag.warn{background:var(--warn-bg);color:var(--warn)}
+  .tag.gold{background:var(--gold-bg);color:var(--gold)}
+  .calc{background:var(--brand-light);border-radius:11px;padding:11px 13px;font-size:13px;color:var(--brand-dark);margin-top:12px}
+  .calc .line{display:flex;justify-content:space-between;padding:3px 0;gap:10px}
+  .calc .line b{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .calc .sub{font-size:11.5px;color:#4d7d78;padding:2px 0 0 10px}
+  .notice{background:var(--warn-bg);border:1px solid #f6e0bb;color:#7c4a03;border-radius:11px;padding:11px 13px;font-size:12.5px;margin-bottom:12px}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:#fff;
+    border-top:1px solid var(--line);padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+  nav button{flex:1;border:0;background:none;padding:6px 1px;font-size:11px;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-family:inherit}
+  nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  nav button.on{color:var(--brand);font-weight:700}
+  .modal-bg{position:fixed;inset:0;background:rgba(15,32,29,.45);z-index:50;display:none;align-items:flex-end;justify-content:center}
+  .modal-bg.show{display:flex}
+  .modal{background:#fff;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+  .modal h3{margin:0 0 4px;font-size:17px}
+  .modal .close{position:sticky;top:0;float:right;background:#eef3f2;border:0;border-radius:50%;width:30px;height:30px;font-size:16px;color:#4a5957;cursor:pointer}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13.5px;margin:12px 0}
+  .kv .k{color:var(--muted)}
+  .kv .v{text-align:right;font-variant-numeric:tabular-nums}
+  .txn{list-style:none;margin:8px 0 0;padding:0;font-size:13px}
+  .txn li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .txn li:last-child{border-bottom:0}
+  .txn .amt{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+  .txn .amt.plus{color:var(--ok)} .txn .amt.minus{color:#b91c1c}
+  .txn .meta{color:var(--muted);font-size:11.5px}
+  .invite{background:var(--gold-bg);border:1px dashed #e6d29a;border-radius:12px;padding:12px;text-align:center;margin:12px 0}
+  .invite .code{font-size:26px;font-weight:800;letter-spacing:2px;color:#8a5a00;font-variant-numeric:tabular-nums}
+  .invite .lb{font-size:12px;color:#8a6a2a;margin-top:2px}
+  .footer-note{text-align:center;font-size:11.5px;color:#8b9a98;padding:8px 0 0}
+  h4{font-size:14px;margin:18px 0 8px;color:var(--ink)}
+  .doc{font-size:13px;color:#3d4b49}
+  .doc p{margin:6px 0}
+  .doc ol,.doc ul{margin:6px 0;padding-left:20px}
+  .doc li{margin:4px 0}
+  .doc b{color:var(--brand-dark)}
+  .seg{display:flex;gap:6px;background:#eef3f2;padding:4px;border-radius:12px;margin-bottom:12px}
+  .seg button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font-size:13.5px;font-weight:600;color:#516260;cursor:pointer;font-family:inherit}
+  .seg button.on{background:#fff;color:var(--brand-dark);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .wallet{background:linear-gradient(135deg,#0f766e,#0b5d57);color:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(11,93,87,.28)}
+  .wallet .lb{font-size:12px;opacity:.85}
+  .wallet .big{font-size:38px;font-weight:800;line-height:1.15;margin:4px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .wallet .big span{font-size:16px;font-weight:600;opacity:.9;margin-left:2px}
+  .wallet .who{margin-top:10px;font-size:13px;opacity:.92}
+  .wallet .rule{font-size:11px;opacity:.8;margin-top:10px;line-height:1.6;border-top:1px solid rgba(255,255,255,.22);padding-top:8px}
+  .gitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .gitem:last-child{border-bottom:0}
+  .gitem .m{color:var(--muted);font-size:11.5px}
+  .batch{list-style:none;margin:6px 0 0;padding:0;font-size:12.5px}
+  .batch li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .batch li:last-child{border-bottom:0}
+  .batch .r{font-variant-numeric:tabular-nums;font-weight:600;color:var(--gold)}
+  .batch .m{color:var(--muted);font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1 id="clinicName">苏小卫口腔</h1><span class="sub">健康权益金 · 消费回馈 / 转介绍</span></div>
+  <div class="stats">
+    <div>会员 <b id="stMembers">0</b> 人</div>
+    <div>权益金合计 <b id="stBalance">0.00</b> 元</div>
+    <div>累计消费 <b id="stSpent">0.00</b> 元</div>
+  </div>
+</header>
+<main id="view"></main>
+<nav>
+  <button data-tab="pay" class="on"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>收款</button>
+  <button data-tab="members"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.4 3.4 0 010 6.8M18 14c2.2.7 3.6 2.9 3.6 6"/></svg>会员</button>
+  <button data-tab="referral"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="17" cy="6" r="2.6"/><circle cx="17" cy="18" r="2.6"/><path d="M8.4 10.8l6.2-3.4M8.4 13.2l6.2 3.4"/></svg>转介绍</button>
+  <button data-tab="check"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>查余额</button>
+  <button data-tab="board"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>看板</button>
+  <button data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.6-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>设置</button>
+</nav>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+
+<script>
+"use strict";
+/* --- QR 生成库：qrcode-generator 1.4.4 (c) Kazuhiko Arase, MIT License --- */
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+/* --- 库结束 --- */
+/* ==================== 数据层 ==================== */
+var KEY = "sxw_member_ledger_v1";
+var CURRENT_V = 14;
+var state = load();
+
+function blank(){
+  return {
+    v: CURRENT_V, clinic: "苏小卫口腔诊所", clinicAddr: "凤翔区盛世秦都步行街", clinicTel: "15829872808",
+    cashbackRate: 20, referralRate: 10, referralMode: "year12", maxRedeemPct: 50,
+    annualCap: 0, expiryMonths: 24, capPerTxn: 3000,
+    nextNo: 1, members: [], grants: [], txns: []
+  };
+}
+function migrate(s){
+  var fromV = s.v || 0;
+  if (fromV < 3){
+    if (!s.grants) s.grants = [];
+    if (s.referralMode === "always" && s.v < 3) s.referralMode = "year12";
+    if (!s.referralMode) s.referralMode = "year12";
+    if (s.annualCap === undefined) s.annualCap = 3000;
+    if (s.expiryMonths === undefined) s.expiryMonths = 12;
+    /* v2 的单一余额 → 一笔历史结转批次 */
+    (s.members || []).forEach(function(m){
+      if (!m.credits){
+        m.credits = [];
+        if (m.balance > 0){
+          m.credits.push({id:"mig"+m.id, amt:m.balance, remain:m.balance, at:Date.now(),
+            exp: s.expiryMonths > 0 ? addMonths(Date.now(), s.expiryMonths) : 0, src:"历史结转"});
+        }
+      }
+      delete m.balance;
+    });
+  }
+  if (fromV < 6){
+    /* v4：单笔抵扣上限 = 本次消费的 50%；v6：取消项目白名单 */
+    if (s.maxRedeemPct === undefined || s.maxRedeemPct === 100) s.maxRedeemPct = 50;
+    if (s.annualCap === undefined) s.annualCap = 3000;
+    delete s.redeemAllow;
+  }
+  if (fromV < 7){
+    /* v7：权益金账户不再设年度上限（annualCap = 0 表示不设上限） */
+    if (s.annualCap === 3000 || s.annualCap === undefined) s.annualCap = 0;
+  }
+  if (fromV < 9){
+    /* v9：参数切到 自返15 / 转介10(首年) / 单笔抵扣30% / 有效期24个月 / 单笔封顶3000 */
+    s.cashbackRate = 15;
+    s.referralRate = 10;
+    s.referralMode = "year12";
+    s.maxRedeemPct = 30;
+    s.expiryMonths = 24;
+    if (s.capPerTxn === undefined) s.capPerTxn = 3000;
+  }
+  if (fromV < 13){
+    /* v13：消费回馈 20% / 单笔抵扣上限 50%（有效期 24 个月、封顶 3000 不变） */
+    s.cashbackRate = 20;
+    s.maxRedeemPct = 50;
+  }
+  if (fromV < 14){
+    /* v14：诊所名称规范化 + 门店地址/电话 */
+    if (!s.clinic || s.clinic === "苏小卫口腔") s.clinic = "苏小卫口腔诊所";
+    if (s.clinicAddr === undefined) s.clinicAddr = "凤翔区盛世秦都步行街";
+    if (s.clinicTel === undefined) s.clinicTel = "15829872808";
+  }
+  if (fromV < CURRENT_V) s.v = CURRENT_V;
+  if (!s.grants) s.grants = [];
+  (s.members || []).forEach(function(m){
+    if (!m.credits) m.credits = [];
+    m.spentTotal = m.spentTotal || 0;
+    m.cashbackTotal = m.cashbackTotal || 0;
+    m.referralTotal = m.referralTotal || 0;
+    if (!m.createdAt) m.createdAt = Date.now();
+  });
+  return s;
+}
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if (raw){
+      var s = JSON.parse(raw);
+      if (s && s.members && s.txns) return migrate(s);
+    }
+  }catch(e){}
+  return blank();
+}
+var RO_KEY = "sxw_device_ro";
+function isRO(){ try { return localStorage.getItem(RO_KEY) === "1"; } catch(e){ return false; } }
+function setRO(v){ try { localStorage.setItem(RO_KEY, v ? "1" : "0"); } catch(e){} }
+
+function save(force){
+  if (isRO() && !force){ console.warn("本机为只读设备（查看用），已阻止写入与上传"); return; }
+  try{ state.v = CURRENT_V; localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch(e){ alert("本地保存失败（浏览器隐私模式或存储空间限制），请立即导出备份。"); }
+}
+
+/* ==================== 基础工具 ==================== */
+function uid(){ return "t" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function yuan(n){ return Math.round(Number(n) * 100) || 0; }
+function money(c){ return (c / 100).toFixed(2); }
+function p2(n){ return n < 10 ? "0" + n : "" + n; }
+function fmt(ts){
+  var d = new Date(ts);
+  return d.getFullYear() + "-" + p2(d.getMonth()+1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes());
+}
+function dateOnly(ts){
+  var d = new Date(ts);
+  return d.getFullYear() + "-" + p2(d.getMonth()+1) + "-" + p2(d.getDate());
+}
+function addMonths(ts, n){
+  var d = new Date(ts);
+  var day = d.getDate();
+  d.setDate(1);
+  d.setMonth(d.getMonth() + n);
+  var last = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+  d.setDate(Math.min(day, last));
+  return d.getTime();
+}
+function monthsLeft(ts){
+  var ms = ts - Date.now();
+  if (ms <= 0) return 0;
+  return Math.ceil(ms / (30.44 * 864e5));
+}
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(m){
+    return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m];
+  });
+}
+function byId(id){ for (var i=0;i<state.members.length;i++){ if (state.members[i].id === id) return state.members[i]; } return null; }
+function byNoOrPhone(v){
+  v = String(v||"").trim();
+  if (!v) return null;
+  var low = v.toLowerCase();
+  for (var i=0;i<state.members.length;i++){
+    var m = state.members[i];
+    if (m.no.toLowerCase() === low || m.phone === v || m.name === v) return m;
+  }
+  return null;
+}
+function filterMembers(q){
+  q = String(q||"").trim().toLowerCase();
+  if (!q) return state.members.slice().reverse();
+  return state.members.filter(function(m){
+    return m.name.toLowerCase().indexOf(q) >= 0 || (m.phone||"").indexOf(q) >= 0 || m.no.toLowerCase().indexOf(q) >= 0;
+  }).reverse();
+}
+/* 成功推荐的新客数（累计），用于放大年度回馈上限 */
+function invitedCount(m){
+  var n = 0;
+  state.members.forEach(function(x){ if (x.refBy === m.id) n++; });
+  return n;
+}
+/* 个人年度回馈上限 = 基数 × max(1, 已推荐新客数) */
+function effCap(m){
+  var base = yuan(state.annualCap);
+  if (base <= 0) return 0;
+  return base * Math.max(1, invitedCount(m));
+}
+function addTxn(m, type, amount, note, extra){
+  var t = {id:uid(), at:Date.now(), memberId:m.id, type:type, amount:amount, balanceAfter:balOf(m), note:note};
+  if (extra) for (var k in extra) t[k] = extra[k];
+  state.txns.push(t);
+  return t;
+}
+function txnsOf(id, limit){
+  var arr = state.txns.filter(function(t){ return t.memberId === id; }).slice().reverse();
+  return limit ? arr.slice(0, limit) : arr;
+}
+var TYPE = {
+  spend:"消费", cashback:"消费回馈入账", referral:"转介绍奖励入账",
+  redeem:"本人权益金抵扣", share_out:"为他人代付", share_in:"使用他人权益金",
+  adjust:"手动调整", refund:"退款", expire:"到期失效", cap:"已达年度上限"
+};
+
+/* ==================== 权益金批次 ==================== */
+function creditsOf(m){
+  if (!m.credits) m.credits = [];
+  return m.credits.slice().sort(function(a,b){
+    var ea = a.exp || 9e15, eb = b.exp || 9e15;
+    if (ea !== eb) return ea - eb;
+    return a.at - b.at;
+  });
+}
+function balOf(m){
+  if (!m || !m.credits) return 0;
+  var s = 0;
+  m.credits.forEach(function(c){ s += c.remain || 0; });
+  return s;
+}
+function purgeExpired(){
+  var now = Date.now(), changed = false;
+  state.members.forEach(function(m){
+    creditsOf(m).forEach(function(c){
+      if (c.remain > 0 && c.exp && c.exp <= now){
+        var amt = c.remain;
+        c.remain = 0;
+        changed = true;
+        addTxn(m, "expire", -amt, "权益金到期失效 · 原入账 " + dateOnly(c.at) + "，到期 " + dateOnly(c.exp));
+      }
+    });
+  });
+  if (changed) save();
+}
+function grantedThisYear(m){
+  var yr = new Date().getFullYear(), sum = 0;
+  (m.credits||[]).forEach(function(c){ if (new Date(c.at).getFullYear() === yr) sum += c.amt; });
+  return sum;
+}
+function expiringSoon(m, days){
+  var now = Date.now(), soon = now + (days || 30) * 864e5, amt = 0, near = 0;
+  creditsOf(m).forEach(function(c){
+    if (c.exp && c.exp > now && c.exp <= soon && c.remain > 0){
+      amt += c.remain;
+      if (!near || c.exp < near) near = c.exp;
+    }
+  });
+  return {amt:amt, at:near};
+}
+
+/* 入账（受年度上限约束），返回 {granted, capped} */
+function grantCredit(m, amt, kind, note){
+  amt = Math.round(amt);
+  if (amt <= 0) return {granted:0, capped:false};
+  var capC = effCap(m);
+  var capped = false, granted = amt;
+  if (capC > 0){
+    var room = capC - grantedThisYear(m);
+    if (room <= 0){ granted = 0; capped = true; }
+    else if (amt > room){ granted = room; capped = true; }
+  }
+  if (granted <= 0){
+    if (capped) addTxn(m, "cap", 0, "本年度回馈已达上限 " + money(capC) + " 元，本次不再入账");
+    return {granted:0, capped:capped};
+  }
+  var now = Date.now();
+  var exp = state.expiryMonths > 0 ? addMonths(now, state.expiryMonths) : 0;
+  m.credits.push({id:uid(), amt:granted, remain:granted, at:now, exp:exp, src:kind});
+  if (kind === "cashback"){
+    m.cashbackTotal = (m.cashbackTotal||0) + granted;
+    addTxn(m, "cashback", granted, note);
+  } else {
+    m.referralTotal = (m.referralTotal||0) + granted;
+    addTxn(m, "referral", granted, note);
+  }
+  return {granted:granted, capped:capped};
+}
+
+/* 抵扣（先到期先扣），返回实际扣除金额 */
+function redeemFrom(m, want){
+  if (want <= 0) return 0;
+  var used = 0;
+  creditsOf(m).forEach(function(c){
+    if (used >= want) return;
+    if (!c.remain) return;
+    var take = Math.min(want - used, c.remain);
+    c.remain -= take;
+    used += take;
+  });
+  return used;
+}
+
+/* ==================== 会员 ==================== */
+function memberNoFor(){
+  var d = new Date();
+  var p = "" + d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  var max = 0;
+  state.members.forEach(function(m){
+    var t = String(m.no || "");
+    if (t.indexOf(p + "-") === 0){
+      var n = parseInt(t.slice(p.length + 1), 10);
+      if (!isNaN(n) && n > max) max = n;
+    }
+  });
+  return p + "-" + String(max + 1).padStart(4, "0");
+}
+function addMember(name, phone, refInput, refTail){
+  name = String(name||"").trim();
+  phone = String(phone||"").trim();
+  if (!name) return {ok:false, msg:"请填写姓名"};
+  if (!phone || !/^\d{6,15}$/.test(phone)) return {ok:false, msg:"请填写正确的手机号"};
+  var dup = null;
+  state.members.forEach(function(m){ if (m.phone === phone) dup = m; });
+  if (dup) return {ok:false, msg:"该手机号已是会员（" + dup.name + " " + dup.no + "）"};
+  var hasRef = !!String(refInput||"").trim();
+  var ref = hasRef ? byNoOrPhone(refInput) : null;
+  if (hasRef && !ref) return {ok:false, msg:"没找到推荐人「" + refInput + "」，请核对会员号/手机号"};
+  if (hasRef){
+    var tail = String(refTail||"").trim();
+    if (!/^\d{4}$/.test(tail)) return {ok:false, msg:"请让患者报推荐人手机号后四位，填写后才能保存"};
+    if (String(ref.phone||"").slice(-4) !== tail) return {ok:false, msg:"推荐人手机后四位不符（该推荐人为 " + ref.name + " " + ref.no + "），请核对后重填"};
+  }
+  var m = {
+    id:uid(), no:memberNoFor(), name:name, phone:phone,
+    refBy: ref ? ref.id : null, createdAt: Date.now(),
+    spentTotal:0, cashbackTotal:0, referralTotal:0, credits:[]
+  };
+  state.members.push(m);
+  save();
+  return {ok:true, member:m, ref:ref};
+}
+function adjustBalance(memberId, deltaCents, note){
+  var m = byId(memberId);
+  if (!m) return {ok:false, msg:"会员不存在"};
+  if (!deltaCents) return {ok:false, msg:"金额不能为 0"};
+  if (deltaCents < 0 && balOf(m) + deltaCents < 0) return {ok:false, msg:"调整后权益金不能为负"};
+  if (deltaCents > 0){
+    var now = Date.now();
+    m.credits.push({id:uid(), amt:deltaCents, remain:deltaCents, at:now,
+      exp: state.expiryMonths > 0 ? addMonths(now, state.expiryMonths) : 0, src:"手动调整"});
+  } else {
+    redeemFrom(m, -deltaCents);
+  }
+  addTxn(m, "adjust", deltaCents, String(note||"").trim() || "手动调整");
+  save();
+  return {ok:true, member:m};
+}
+function setRef(memberId, refInput, refTail){
+  var m = byId(memberId);
+  if (!m) return {ok:false, msg:"会员不存在"};
+  if (m.refBy) return {ok:false, msg:"推荐人已绑定，不可更改。如确属录错，请导出备份、改 JSON 后重新导入。"};
+  var ref = byNoOrPhone(refInput);
+  if (!String(refInput||"").trim()) return {ok:false, msg:"请填写推荐人会员号或手机号"};
+  if (!ref) return {ok:false, msg:"没找到推荐人「" + refInput + "」"};
+  if (ref.id === m.id) return {ok:false, msg:"不能把自己设为推荐人"};
+  var tail = String(refTail||"").trim();
+  if (!/^\d{4}$/.test(tail)) return {ok:false, msg:"请填推荐人手机号后四位核对"};
+  if (String(ref.phone||"").slice(-4) !== tail) return {ok:false, msg:"推荐人手机后四位不符（该号对应 " + ref.name + " " + ref.no + "），请核对"};
+  var cur = ref, guard = 0;
+  while (cur && cur.refBy && guard++ < 50){
+    if (cur.refBy === m.id) return {ok:false, msg:"推荐关系会形成循环，请换一个推荐人"};
+    cur = byId(cur.refBy);
+  }
+  m.refBy = ref.id;
+  save();
+  return {ok:true, ref:ref};
+}
+
+/* ==================== 授权代付 ==================== */
+function grantsFrom(id){ return state.grants.filter(function(g){ return g.fromId === id && g.active; }); }
+function grantsTo(id){ return state.grants.filter(function(g){ return g.toId === id && g.active; }); }
+function grantAvail(g){
+  var from = byId(g.fromId);
+  if (!from) return 0;
+  var avail = balOf(from);
+  if (g.limit > 0) avail = Math.min(avail, Math.max(0, g.limit - (g.used||0)));
+  return Math.max(0, avail);
+}
+function shareInfoFor(memberId){
+  var m = byId(memberId);
+  var self = m ? balOf(m) : 0;
+  var list = [];
+  grantsTo(memberId).forEach(function(g){
+    var avail = grantAvail(g);
+    var from = byId(g.fromId);
+    if (avail > 0 && from) list.push({grantId:g.id, fromId:from.id, name:from.name, no:from.no, avail:avail});
+  });
+  var total = self;
+  list.forEach(function(x){ total += x.avail; });
+  return {self:self, list:list, total:total};
+}
+function addGrant(fromId, toInput, limitCents){
+  var from = byId(fromId);
+  if (!from) return {ok:false, msg:"会员不存在"};
+  var to = byNoOrPhone(toInput);
+  if (!to) return {ok:false, msg:"没找到「" + toInput + "」，请填对方会员号或手机号"};
+  if (to.id === from.id) return {ok:false, msg:"不能授权给自己"};
+  var exist = null;
+  state.grants.forEach(function(g){ if (g.fromId === from.id && g.toId === to.id && g.active) exist = g; });
+  if (exist){
+    exist.limit = limitCents;
+    save();
+    return {ok:true, grant:exist, updated:true, to:to};
+  }
+  var g = {id:uid(), fromId:from.id, toId:to.id, limit:limitCents, used:0, createdAt:Date.now(), active:true};
+  state.grants.push(g);
+  save();
+  return {ok:true, grant:g, to:to};
+}
+function revokeGrant(grantId){
+  state.grants.forEach(function(g){ if (g.id === grantId) g.active = false; });
+  save();
+  return {ok:true};
+}
+
+/* ==================== 转介绍窗口 ==================== */
+function refWindowEnd(m){ return addMonths(m.createdAt || Date.now(), 12); }
+function refWindowOk(m){
+  if (state.referralMode === "always") return true;
+  if (state.referralMode === "first"){
+    var cnt = state.txns.filter(function(t){ return t.memberId === m.id && t.type === "spend"; }).length;
+    return cnt <= 1;
+  }
+  return Date.now() <= refWindowEnd(m);
+}
+
+/* ==================== 收款记账 ==================== */
+function commitSpend(memberId, item, amountCents, redeemWant, src){
+  var m = byId(memberId);
+  if (!m) return {ok:false, msg:"会员不存在"};
+  item = String(item||"").trim() || "消费";
+  if (amountCents <= 0) return {ok:false, msg:"请填写消费金额"};
+
+  purgeExpired();
+  var cap = Math.floor(amountCents * state.maxRedeemPct / 100);
+  if (state.capPerTxn > 0) cap = Math.min(cap, yuan(state.capPerTxn));
+  var info = shareInfoFor(memberId);
+  var srcObj = null, avail = info.self;
+  if (src && src !== "self"){
+    info.list.forEach(function(x){ if ("g:" + x.grantId === src) srcObj = x; });
+    avail = srcObj ? srcObj.avail : 0;
+  }
+  var want = Math.max(0, Math.min(redeemWant || 0, cap, avail));
+  var redeemTotal = 0, used = [];
+
+  if (want > 0){
+    if (!srcObj){
+      var selfUse = redeemFrom(m, want);
+      if (selfUse > 0){
+        addTxn(m, "redeem", -selfUse, "健康权益金抵扣 · " + item);
+        redeemTotal = selfUse;
+        used.push({fromId:m.id, name:m.name, amount:selfUse, self:true});
+      }
+    } else {
+      var from = byId(srcObj.fromId);
+      if (from){
+        var real = redeemFrom(from, want);
+        if (real > 0){
+          var g = null;
+          for (var j=0;j<state.grants.length;j++){ if (state.grants[j].id === srcObj.grantId) g = state.grants[j]; }
+          if (g) g.used = (g.used||0) + real;
+          addTxn(from, "share_out", -real, "为 " + m.name + "（" + m.no + "）代付 · " + item, {toMemberId:m.id});
+          addTxn(m, "share_in", 0, "使用 " + from.name + "（" + from.no + "）的权益金 " + money(real) + " 元 · " + item, {fromMemberId:from.id});
+          redeemTotal = real;
+          used.push({fromId:from.id, name:from.name, amount:real, self:false});
+        }
+      }
+    }
+  }
+  m.spentTotal += amountCents;
+  var note = item;
+  if (redeemTotal > 0){
+    note += "（抵扣 " + money(redeemTotal) + " 元：" +
+      used.map(function(u){ return u.name + " " + money(u.amount); }).join("、") + "）";
+  }
+  addTxn(m, "spend", -amountCents, note);
+
+  /* 本人消费回馈 10% */
+  var cash = amountCents - redeemTotal;
+  var cbWant = Math.round(cash * state.cashbackRate / 100);
+  var cb = grantCredit(m, cbWant, "cashback", "消费回馈 " + state.cashbackRate + "% → 健康权益金");
+
+  /* 转介绍 5%（默认：新客到院后 12 个月内） */
+  var reward = 0, ref = null, skipped = false, refCapped = false;
+  if (m.refBy){
+    ref = byId(m.refBy);
+    if (ref){
+      if (!refWindowOk(m)){
+        skipped = true;
+      } else {
+        var rwWant = Math.round(cash * state.referralRate / 100);
+        var rg = grantCredit(ref, rwWant, "referral",
+          "转介绍奖励 · " + m.name + " 实付 " + money(cash) + " 元（第 " + monthsLeft(refWindowEnd(m)) + " 个月在奖励期内）",
+          {fromMemberId:m.id});
+        reward = rg.granted;
+        refCapped = rg.capped;
+        if (reward === 0 && rwWant > 0) skipped = false;
+      }
+    }
+  }
+  save();
+  return {ok:true, member:m, cash:cash, cashback:cb.granted, cashbackCapped:cb.capped,
+    redeemTotal:redeemTotal, used:used, ref:ref, reward:reward, refCapped:refCapped, skipped:skipped};
+}
+
+/* ==================== 视图 ==================== */
+var view = document.getElementById("view");
+var currentTab = "pay";
+var paySel = null, paySearchText = "", payItemText = "", payAmountText = "", payRedeemText = "";
+var memberQuery = "", refMode = "all";
+var checkResult = null, checkText = "";
+var paySrc = "self";
+
+function refreshHeader(){
+  var ro = isRO();
+  var tabs = document.querySelectorAll("nav button");
+  for (var t = 0; t < tabs.length; t++){
+    var tb = tabs[t].getAttribute("data-tab");
+    tabs[t].style.display = (ro && (tb === "pay" || tb === "members" || tb === "referral")) ? "none" : "";
+  }
+  if (ro && (currentTab === "pay" || currentTab === "members" || currentTab === "referral")) currentTab = "check";
+  document.getElementById("clinicName").textContent = state.clinic;
+  document.title = state.clinic + " · 健康权益金台账（单机版）";
+  var bal = 0, spent = 0;
+  state.members.forEach(function(m){ bal += balOf(m); spent += m.spentTotal; });
+  document.getElementById("stMembers").textContent = state.members.length;
+  document.getElementById("stBalance").textContent = money(bal);
+  document.getElementById("stSpent").textContent = money(spent);
+  var btns = document.querySelectorAll("nav button");
+  for (var i=0;i<btns.length;i++) btns[i].classList.toggle("on", btns[i].getAttribute("data-tab") === currentTab);
+}
+function go(tab){ currentTab = tab; render(); window.scrollTo(0,0); }
+function render(){
+  purgeExpired();
+  refreshHeader();
+  if (currentTab === "pay") renderPay();
+  else if (currentTab === "members") renderMembers();
+  else if (currentTab === "referral") renderReferral();
+  else if (currentTab === "check") renderCheck();
+  else if (currentTab === "board") renderBoard();
+  else renderSettings();
+}
+
+/* ---------- 收款 ---------- */
+function renderPay(){
+  var html = "";
+  if (!state.members.length){
+    html += '<div class="card"><div class="empty">还没有会员。先登记第一位患者，收款时点一下就自动入账。</div>' +
+            '<button class="btn block" data-act="newMember">＋ 新建会员</button></div>';
+    view.innerHTML = html;
+    return;
+  }
+  html += '<div class="card"><h2>1 · 选择会员</h2>' +
+    '<input type="text" id="paySearch" placeholder="输入姓名 / 手机号 / 会员号搜索" value="' + esc(paySearchText) + '">';
+  var list = paySearchText ? filterMembers(paySearchText) : state.members.slice().reverse();
+  html += '<ul class="list" id="payList">';
+  list.slice(0, 8).forEach(function(m){
+    var extra = shareInfoFor(m.id).total - balOf(m);
+    html += '<li data-act="pick" data-id="' + m.id + '">' +
+      '<div class="avatar">' + esc(m.name.slice(0,1)) + '</div>' +
+      '<div class="li-main"><div class="n">' + esc(m.name) +
+        (m.refBy ? '<span class="tag">有推荐人</span>' : '') +
+        (extra > 0 ? '<span class="tag gold">可代付' + money(extra) + '</span>' : '') +
+      '</div><div class="d">' + esc(m.no) + ' · ' + esc(m.phone) + '</div></div>' +
+      '<div class="li-right"><div class="b">' + money(balOf(m)) + '</div><div class="t">权益金</div></div></li>';
+  });
+  if (!list.length) html += '<li style="border:0;cursor:default"><div class="d" style="color:#6b7a78;font-size:13px">没有匹配的会员</div></li>';
+  html += '</ul><div class="hint">会员多时用搜索框定位；点一行即选中</div></div>';
+
+  var sel = paySel ? byId(paySel) : null;
+  if (!sel && list.length) sel = list[0];
+  if (sel){
+    paySel = sel.id;
+    var info = shareInfoFor(sel.id);
+    var soon = expiringSoon(sel, 30);
+    html += '<div class="card"><h2>2 · 本次消费</h2>' +
+      '<div class="kv">' +
+        '<div class="k">当前会员</div><div class="v"><b>' + esc(sel.name) + '</b> ' + esc(sel.no) + '</div>' +
+        '<div class="k">本人权益金</div><div class="v"><b>' + money(info.self) + ' 元</b></div>' +
+        (info.list.length ? '<div class="k">可用他人授权</div><div class="v">' +
+            info.list.map(function(x){ return esc(x.name) + " " + money(x.avail); }).join("、") + ' 元</div>' : '') +
+        (soon.amt > 0 ? '<div class="k" style="color:#b45309">30 天内到期</div><div class="v" style="color:#b45309">' +
+            money(soon.amt) + ' 元（' + dateOnly(soon.at) + '）</div>' : '') +
+        (sel.refBy && byId(sel.refBy) ? '<div class="k">推荐人</div><div class="v">' + esc(byId(sel.refBy).name) + ' ' + esc(byId(sel.refBy).no) + '</div>' : '') +
+      '</div>';
+    html += '<label>消费项目</label><input type="text" id="payItem" list="itemList" placeholder="如：洁牙 / 补牙 / 种植" value="' + esc(payItemText) + '">' +
+      '<datalist id="itemList"><option>洁牙</option><option>补牙</option><option>根管治疗</option><option>拔牙</option>' +
+      '<option>种植</option><option>正畸</option><option>儿牙涂氟</option><option>牙周治疗</option><option>修复（烤瓷/全瓷）</option><option>其他</option></datalist>' +
+      '<label>消费金额（元）</label><input type="number" id="payAmount" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="' + esc(payAmountText) + '">' +
+      '<label>使用健康权益金抵扣（元，最多抵本次消费的 ' + state.maxRedeemPct + '%' + (state.capPerTxn > 0 ? '、单笔封顶 ' + money(yuan(state.capPerTxn)) + ' 元' : '') + '）</label><input type="number" id="payRedeem" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="' + esc(payRedeemText) + '">' +
+      '<label>抵扣来源（只能用一个人的余额，不叠加）</label><select id="paySrc">' + srcOptions(info) + '</select>' +
+      '<div class="calc" id="payCalc"></div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn gray" data-act="newMember">＋ 新会员</button>' +
+      '<button class="btn" data-act="confirmSpend" style="flex:2">确认收款并记账</button></div></div>';
+  }
+  html += '<div class="footer-note">回馈 ' + state.cashbackRate + '% ｜ 转介绍 ' + state.referralRate +
+          '%（新客 12 个月内）｜ 仅限本店抵扣，不可转让' +
+          (state.expiryMonths > 0 ? ' ｜ 有效期 ' + state.expiryMonths + ' 个月' : '') + '</div>';
+  view.innerHTML = html;
+
+  var ps = document.getElementById("paySearch");
+  if (ps) ps.oninput = function(){ paySearchText = this.value; renderPay(); };
+  var ssel = document.getElementById("paySrc");
+  if (ssel && info){
+    var stillOk = false;
+    info.list.forEach(function(x){ if ("g:" + x.grantId === paySrc) stillOk = true; });
+    if (paySrc !== "self" && !stillOk) paySrc = "self";
+    ssel.value = paySrc;
+    ssel.onchange = function(){ paySrc = this.value; updateCalc(); };
+  }
+  ["payItem","payAmount","payRedeem"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.oninput = function(){
+      if (id === "payItem") payItemText = this.value;
+      if (id === "payAmount") payAmountText = this.value;
+      if (id === "payRedeem") payRedeemText = this.value;
+      updateCalc();
+    };
+  });
+  updateCalc();
+}
+function srcOptions(info){
+  var h = '<option value="self">本人 ' + money(info.self) + ' 元</option>';
+  info.list.forEach(function(x){
+    h += '<option value="g:' + x.grantId + '">' + esc(x.name) + '（授权）' + money(x.avail) + ' 元</option>';
+  });
+  return h;
+}
+function updateCalc(){
+  var box = document.getElementById("payCalc");
+  if (!box) return;
+  var sel = paySel ? byId(paySel) : null;
+  var amount = yuan(payAmountText || 0);
+  var info = sel ? shareInfoFor(sel.id) : {self:0, list:[], total:0};
+  var cap = Math.floor(amount * state.maxRedeemPct / 100);
+  if (state.capPerTxn > 0) cap = Math.min(cap, yuan(state.capPerTxn));
+  var srcObj = null, avail = info.self;
+  if (paySrc && paySrc !== "self"){
+    info.list.forEach(function(x){ if ("g:" + x.grantId === paySrc) srcObj = x; });
+    if (srcObj) avail = srcObj.avail; else paySrc = "self";
+  }
+  var redeem = Math.min(yuan(payRedeemText || 0), cap, avail);
+  var cash = Math.max(0, amount - redeem);
+  var cb = Math.round(cash * state.cashbackRate / 100);
+  var ref = sel && sel.refBy ? byId(sel.refBy) : null;
+  var rw = ref ? Math.round(cash * state.referralRate / 100) : 0;
+  var srcLine = "";
+  if (redeem > 0){
+    if (paySrc === "self") srcLine = '<div class="sub">来源：本人余额 ' + money(info.self) + '（仅此一个账户，不叠加）</div>';
+    else if (srcObj) srcLine = '<div class="sub">来源：' + esc(srcObj.name) + '（授权）可用 ' + money(srcObj.avail) + '（仅此一个账户，不叠加）</div>';
+  }
+  var refLine = "";
+  if (ref){
+    if (!refWindowOk(sel)) refLine = '<div class="line"><span>推荐人 ' + esc(ref.name) + '（奖励期已过）</span><b>本次不返</b></div>';
+    else refLine = '<div class="line"><span>推荐人 ' + esc(ref.name) + ' 得 ' + state.referralRate + '%</span><b>+' + money(rw) + ' 元</b></div>';
+  } else {
+    refLine = '<div class="line"><span>推荐人奖励</span><b>无（未绑定）</b></div>';
+  }
+  box.innerHTML =
+    '<div class="line"><span>应收（原价）</span><b>' + money(amount) + ' 元</b></div>' +
+    '<div class="line"><span>权益金抵扣（上限 ' + state.maxRedeemPct + '%' + (state.capPerTxn > 0 ? '，封顶 ' + money(yuan(state.capPerTxn)) + ' 元' : '') + '，取小）</span><b>-' + money(redeem) + ' 元</b></div>' + srcLine +
+    '<div class="line"><span>实收现金</span><b>' + money(cash) + ' 元</b></div>' +
+    '<div class="line"><span>本人回馈 ' + state.cashbackRate + '%</span><b>+' + money(cb) + ' 元</b></div>' +
+    refLine;
+}
+
+/* ---------- 会员 ---------- */
+function renderMembers(){
+  var html = '<div class="card"><h2>会员（' + state.members.length + ' 人）</h2>' +
+    '<input type="text" id="mSearch" placeholder="搜索姓名 / 手机号 / 会员号" value="' + esc(memberQuery) + '">' +
+    '<div class="row" style="margin-top:10px"><button class="btn block" data-act="newMember">＋ 新建会员</button></div></div>';
+  var list = filterMembers(memberQuery);
+  html += '<div class="card">';
+  if (!list.length) html += '<div class="empty">没有匹配的会员</div>';
+  else {
+    html += '<ul class="list">';
+    list.forEach(function(m){
+      html += '<li data-act="openMember" data-id="' + m.id + '">' +
+        '<div class="avatar">' + esc(m.name.slice(0,1)) + '</div>' +
+        '<div class="li-main"><div class="n">' + esc(m.name) +
+          (m.refBy ? '<span class="tag">推荐人 ' + esc((byId(m.refBy)||{}).name || "") + '</span>' : '<span class="tag gray">无推荐人</span>') +
+          '</div><div class="d">' + esc(m.no) + ' · ' + esc(m.phone) + ' · 累计消费 ' + money(m.spentTotal) + ' 元</div></div>' +
+        '<div class="li-right"><div class="b">' + money(balOf(m)) + '</div><div class="t">权益金</div></div></li>';
+    });
+    html += '</ul>';
+  }
+  html += '</div><div class="footer-note">点会员看权益金明细（含到期日）、授权代付、转介绍奖励期</div>';
+  view.innerHTML = html;
+  var el = document.getElementById("mSearch");
+  if (el) el.oninput = function(){ memberQuery = this.value; renderMembers(); };
+}
+
+function openMember(id){
+  var m = byId(id);
+  if (!m) return;
+  var ref = m.refBy ? byId(m.refBy) : null;
+  var invited = state.members.filter(function(x){ return x.refBy === m.id; });
+  var tx = txnsOf(m.id, 30);
+  var outG = grantsFrom(m.id), inG = grantsTo(m.id);
+  var soon = expiringSoon(m, 30);
+  var h = '<button class="close" data-act="closeModal">✕</button>' +
+    '<h3>' + esc(m.name) + ' <span style="font-size:13px;color:#6b7a78">' + esc(m.no) + '</span></h3>' +
+    '<div class="kv">' +
+      '<div class="k">手机号</div><div class="v">' + esc(m.phone) + '</div>' +
+      '<div class="k">健康权益金</div><div class="v"><b>' + money(balOf(m)) + ' 元</b></div>' +
+      '<div class="k">累计消费</div><div class="v">' + money(m.spentTotal) + ' 元</div>' +
+      '<div class="k">累计回馈</div><div class="v">' + money(m.cashbackTotal) + ' 元</div>' +
+      '<div class="k">转介绍奖励</div><div class="v">' + money(m.referralTotal) + ' 元</div>' +
+      '<div class="k">本年度已获</div><div class="v">' + money(grantedThisYear(m)) + ' 元' +
+        (state.annualCap > 0 ? '（上限 ' + money(effCap(m)) + ' = ' + money(yuan(state.annualCap)) + '×' + Math.max(1, invited.length) + '）' : '（不设上限）') + '</div>' +
+      '<div class="k">已介绍</div><div class="v">' + invited.length + ' 人</div>' +
+      '<div class="k">推荐人</div><div class="v">' + (ref ? esc(ref.name) + " " + esc(ref.no) : "—") + '</div>' +
+      (ref ? '<div class="k">奖励期至</div><div class="v">' + dateOnly(refWindowEnd(m)) +
+        '（剩 ' + monthsLeft(refWindowEnd(m)) + ' 个月）</div>' : '') +
+      '<div class="k">加入时间</div><div class="v">' + fmt(m.createdAt) + '</div>' +
+    '</div>';
+  if (soon.amt > 0){
+    h += '<div class="notice">有 ' + money(soon.amt) + ' 元权益金将在 ' + dateOnly(soon.at) + '（30 天内）到期失效，记得提醒患者来用。</div>';
+  }
+  h += '<div class="invite"><div class="lb">我的会员编号（报给朋友，登记时填这一栏）</div>' +
+    '<div class="code">' + esc(m.no) + '</div>' +
+    '<div class="lb">朋友到院登记，推荐人填 ' + esc(m.no) + ' 或我的手机号；TA 一年内的消费按 ' +
+    state.referralRate + '% 回馈给我</div></div>';
+
+  h += '<h4>权益金明细（先到期先扣）</h4>';
+  var cs = creditsOf(m).filter(function(c){ return (c.remain||0) > 0; }).reverse();
+  if (!cs.length) h += '<div class="hint" style="margin:0">当前没有可用权益金。</div>';
+  else {
+    h += '<ul class="batch">';
+    cs.slice(0, 8).forEach(function(c){
+      h += '<li><div><div>' + money(c.remain) + ' 元 · ' + (c.src === "referral" ? "转介绍奖励" : c.src === "cashback" ? "消费回馈" : (c.src || "入账")) + '</div>' +
+        '<div class="m">入账 ' + dateOnly(c.at) + (c.exp ? ' · 到期 ' + dateOnly(c.exp) : ' · 长期有效') + '</div></div>' +
+        '<div class="r">' + money(c.remain) + '</div></li>';
+    });
+    h += '</ul>';
+    if (cs.length > 8) h += '<div class="hint">仅显示最近 8 笔，完整明细见导出的流水。</div>';
+  }
+
+  h += '<h4>我的权益金授权给谁用</h4>';
+  if (!outG.length) h += '<div class="hint" style="margin:0">还没授权。可授权家人（如父母、孩子）用自己的权益金抵扣。</div>';
+  else {
+    outG.forEach(function(g){
+      var to = byId(g.toId);
+      var limitTxt = g.limit > 0 ? ("限额 " + money(g.limit) + "，已用 " + money(g.used||0)) : "不限额度";
+      h += '<div class="gitem"><div><div>' + esc(to ? to.name : "已删除会员") + ' <span class="tag gold">可代付</span></div>' +
+        '<div class="m">' + limitTxt + ' · 当前可扣 ' + money(grantAvail(g)) + '</div></div>' +
+        '<button class="btn gray small" data-act="revokeGrant" data-id="' + g.id + '" data-mid="' + m.id + '">撤销</button></div>';
+    });
+  }
+  h += '<button class="btn ghost small" data-act="openGrant" data-id="' + m.id + '" style="margin-top:8px">＋ 授权给他人使用</button>';
+  if (inG.length){
+    h += '<h4>谁授权给我用</h4>';
+    inG.forEach(function(g){
+      var from = byId(g.fromId);
+      h += '<div class="gitem"><div><div>' + esc(from ? from.name : "已删除会员") + '</div>' +
+        '<div class="m">当前可用 ' + money(grantAvail(g)) + ' 元</div></div><span class="tag">可使用</span></div>';
+    });
+  }
+
+  h += '<h4>最近流水</h4>';
+  if (!tx.length) h += '<div class="empty" style="padding:14px 0">暂无流水</div>';
+  else {
+    h += '<ul class="txn">';
+    tx.forEach(function(t){
+      var plus = t.amount > 0;
+      var amtHtml = t.type === "share_in"
+        ? '<div class="amt" style="color:#a16207">代付</div>'
+        : '<div class="amt ' + (plus ? "plus" : "minus") + '">' + (plus ? "+" : "") + money(t.amount) + '</div>';
+      h += '<li><div><div>' + (TYPE[t.type] || t.type) + '</div><div class="meta">' + fmt(t.at) + ' · ' + esc(t.note||"") + '</div></div>' +
+           amtHtml + '</li>';
+    });
+    h += '</ul>';
+  }
+  h += '<h4>操作</h4><div class="row" style="flex-wrap:wrap">' +
+    '<button class="btn ghost small" data-act="printCard" data-id="' + m.id + '">打印权益金卡</button>' +
+    '<button class="btn small" data-act="cardImg" data-id="' + m.id + '">存图发微信（手机可保存）</button>' +
+    (ref
+      ? '<span class="hint" style="flex:0 0 100%;margin-top:6px">推荐人已绑定（' + esc(ref.name) + ' ' + esc(ref.no) + '），不可更改</span>'
+      : '<button class="btn gray small" data-act="bindRef" data-id="' + m.id + '">绑定推荐人</button>') +
+    '<button class="btn gray small" data-act="adjust" data-id="' + m.id + '">手动调整权益金</button></div>';
+  showModal(h);
+}
+
+/* ---------- 转介绍 ---------- */
+function renderReferral(){
+  var withRef = state.members.filter(function(m){ return !!m.refBy; });
+  var noRef = state.members.filter(function(m){ return !m.refBy; });
+  var totalReward = 0;
+  state.members.forEach(function(m){ totalReward += m.referralTotal || 0; });
+  var html = '<div class="card"><h2>转介绍（老带新）</h2>' +
+    '<div class="kv"><div class="k">已绑定推荐关系</div><div class="v">' + withRef.length + ' 人</div>' +
+    '<div class="k">累计发出奖励</div><div class="v"><b>' + money(totalReward) + ' 元</b></div>' +
+    '<div class="k">奖励比例</div><div class="v">被推荐人实付的 ' + state.referralRate + '%</div>' +
+    '<div class="k">奖励期</div><div class="v">' + (state.referralMode === "year12" ? "新客到院后 12 个月内" : state.referralMode === "first" ? "仅新客首单" : "长期有效") + '</div></div>' +
+    '<div class="seg"><button data-act="refMode" data-v="all" class="' + (refMode==="all"?"on":"") + '">全部关系</button>' +
+    '<button data-act="refMode" data-v="noref" class="' + (refMode==="noref"?"on":"") + '">待绑定（' + noRef.length + '）</button></div></div>';
+  html += '<div class="card">';
+  if (refMode === "noref"){
+    if (!noRef.length) html += '<div class="empty">所有会员都已绑定推荐人</div>';
+    else {
+      html += '<ul class="list">';
+      noRef.forEach(function(m){
+        html += '<li data-act="openMember" data-id="' + m.id + '">' +
+          '<div class="avatar">' + esc(m.name.slice(0,1)) + '</div>' +
+          '<div class="li-main"><div class="n">' + esc(m.name) + '</div><div class="d">' + esc(m.no) + ' · ' + esc(m.phone) + '</div></div>' +
+          '<div class="li-right"><span class="tag warn">待绑定</span></div></li>';
+      });
+      html += '</ul>';
+    }
+  } else {
+    if (!withRef.length) html += '<div class="empty">还没有转介绍关系。在会员详情里给某位会员绑定推荐人即可。</div>';
+    else {
+      html += '<ul class="list">';
+      var seen = {};
+      state.members.forEach(function(m){
+        if (!m.refBy) return;
+        var ref = byId(m.refBy);
+        if (!ref || seen[ref.id]) return;
+        seen[ref.id] = 1;
+        var kids = state.members.filter(function(x){ return x.refBy === ref.id; });
+        var inWindow = kids.filter(function(x){ return refWindowOk(x); }).length;
+        html += '<li data-act="openMember" data-id="' + ref.id + '">' +
+          '<div class="avatar">' + esc(ref.name.slice(0,1)) + '</div>' +
+          '<div class="li-main"><div class="n">' + esc(ref.name) + ' <span class="tag">推荐人</span></div>' +
+          '<div class="d">介绍 ' + kids.length + " 人（奖励期内 " + inWindow + "）· 累计奖励 " + money(ref.referralTotal) + ' 元</div></div>' +
+          '<div class="li-right"><div class="b">' + money(balOf(ref)) + '</div><div class="t">权益金</div></div></li>';
+      });
+      html += '</ul>';
+    }
+  }
+  html += '</div><div class="footer-note">新客登记时绑定推荐人（绑定后不可更改）；TA 12 个月内的实付按 ' + state.referralRate + '% 回馈老患者</div>';
+  view.innerHTML = html;
+}
+
+/* ---------- 查余额 ---------- */
+function renderCheck(){
+  var html = '<div class="card"><h2>患者查健康权益金</h2>' +
+    '<input type="text" id="ckInput" placeholder="输入手机号或会员号" value="' + esc(checkText) + '">' +
+    '<div class="row" style="margin-top:10px"><button class="btn block" data-act="doCheck">查询</button></div>' +
+    '<div class="hint">查到时把手机递给患者看，或点「打印/存图」发微信给 TA。</div></div>';
+  if (checkResult){
+    var m = byId(checkResult);
+    if (m){
+      var tx = txnsOf(m.id, 3);
+      var soon = expiringSoon(m, 30);
+      html += '<div class="wallet"><div class="lb">健康权益金余额</div>' +
+        '<div class="big">' + money(balOf(m)) + '<span>元</span></div>' +
+        '<div class="who">' + esc(m.name) + ' · ' + esc(m.no) + '</div>' +
+        '<div class="rule">仅限本店诊疗抵扣 · 可授权家人使用 · 余额实时可查' +
+          (state.expiryMonths > 0 ? ' · 有效期 ' + state.expiryMonths + ' 个月' : '') + '</div></div>';
+      if (soon.amt > 0){
+        html += '<div class="notice" style="margin:12px 0 0">其中 ' + money(soon.amt) + ' 元将在 ' +
+          dateOnly(soon.at) + ' 到期失效，请尽快使用。</div>';
+      }
+      html += '<div class="card" style="margin-top:12px"><h2>最近记录</h2>';
+      if (!tx.length) html += '<div class="empty" style="padding:12px 0">暂无记录</div>';
+      else {
+        html += '<ul class="txn">';
+        tx.forEach(function(t){
+          var plus = t.amount > 0;
+          var amtHtml2 = t.type === "share_in"
+            ? '<div class="amt" style="color:#a16207">代付</div>'
+            : '<div class="amt ' + (plus ? "plus" : "minus") + '">' + (plus ? "+" : "") + money(t.amount) + '</div>';
+          html += '<li><div><div>' + (TYPE[t.type] || t.type) + '</div><div class="meta">' + fmt(t.at) + ' · ' + esc(t.note||"") + '</div></div>' +
+            amtHtml2 + '</li>';
+        });
+        html += '</ul>';
+      }
+      html += '<div class="row" style="margin-top:12px;flex-wrap:wrap">' +
+        '<button class="btn ghost small" data-act="printCard" data-id="' + m.id + '">打印</button>' +
+        '<button class="btn ghost small" data-act="cardImg" data-id="' + m.id + '">存图</button>' +
+        '<button class="btn gray small" data-act="openMember" data-id="' + m.id + '">看全部明细</button></div></div>';
+    }
+  }
+  html += '<div class="footer-note">权益金来自消费回馈与转介绍奖励，只可抵扣、不可转让</div>';
+  view.innerHTML = html;
+  var el = document.getElementById("ckInput");
+  if (el) el.oninput = function(){ checkText = this.value; };
+}
+
+/* ---------- 设置 ---------- */
+/* ---------- 看板（预收负债与权益金沉淀） ---------- */
+function renderBoard(){
+  purgeExpired();
+  var granted = 0, used = 0, expired = 0, grantedM = 0, usedM = 0, spendSum = 0, spendCnt = 0;
+  var now = new Date(), ym = now.getFullYear()*100 + now.getMonth();
+  state.txns.forEach(function(t){
+    var d = new Date(t.at), tYm = d.getFullYear()*100 + d.getMonth();
+    if (t.type === "cashback" || t.type === "referral"){ granted += t.amount; if (tYm === ym) grantedM += t.amount; }
+    if (t.type === "redeem" || t.type === "share_out"){ used += -t.amount; if (tYm === ym) usedM += -t.amount; }
+    if (t.type === "expire") expired += -t.amount;
+    if (t.type === "spend"){ spendSum += -t.amount; spendCnt++; }
+  });
+  var liability = 0, b30 = 0, b60 = 0, b90 = 0, bMore = 0;
+  var t0 = Date.now();
+  state.members.forEach(function(m){
+    liability += balOf(m);
+    creditsOf(m).forEach(function(c){
+      if (!c.remain) return;
+      if (!c.exp){ bMore += c.remain; return; }
+      var days = (c.exp - t0) / 864e5;
+      if (days <= 30) b30 += c.remain;
+      else if (days <= 60) b60 += c.remain;
+      else if (days <= 90) b90 += c.remain;
+      else bMore += c.remain;
+    });
+  });
+  var usedRate = granted > 0 ? Math.round((used + expired) / granted * 1000) / 10 : 0;
+  var aov = spendCnt > 0 ? Math.round(spendSum / spendCnt) : 0;
+  var issued = granted - used - expired;   /* 已发未核销（理论应≈负债） */
+
+  var html = '<div class="card"><h2>权益金负债（已发未核销）</h2>' +
+    '<div class="wallet"><div class="lb">当前权益金余额合计</div>' +
+    '<div class="big">' + money(liability) + '<span>元</span></div>' +
+    '<div class="who">' + state.members.length + ' 位会员 · 人均 ' + money(state.members.length ? Math.round(liability/state.members.length) : 0) + ' 元</div>' +
+    '<div class="rule">这部分是「预约抵扣权」，不是现金；账上应按预收性质挂账，不能当收入。</div></div></div>';
+
+  html += '<div class="card"><h2>本月</h2><div class="kv">' +
+    '<div class="k">本月发放</div><div class="v"><b>' + money(grantedM) + ' 元</b></div>' +
+    '<div class="k">本月核销（抵扣）</div><div class="v">' + money(usedM) + ' 元</div>' +
+    '<div class="k">本月到期失效</div><div class="v">' + money(expired) + ' 元</div>' +
+    '</div></div>';
+
+  html += '<div class="card"><h2>累计与核销率</h2><div class="kv">' +
+    '<div class="k">累计发放</div><div class="v">' + money(granted) + ' 元</div>' +
+    '<div class="k">累计核销</div><div class="v">' + money(used) + ' 元</div>' +
+    '<div class="k">累计失效</div><div class="v">' + money(expired) + ' 元</div>' +
+    '<div class="k">核销率（核销+失效）</div><div class="v"><b>' + usedRate + '%</b></div>' +
+    '<div class="k">已发未核销（理论）</div><div class="v">' + money(issued) + ' 元</div>' +
+    '<div class="k">平均客单价</div><div class="v">' + money(aov) + ' 元（' + spendCnt + ' 单）</div>' +
+    '</div><div class="hint">核销率越高，说明权益金真正换来了回头消费；持续偏低要缩短有效期或调整比例。</div></div>';
+
+  html += '<div class="card"><h2>到期分布（未来 12 个月）</h2>';
+  var total = liability || 1;
+  [["30 天内", b30], ["31–60 天", b60], ["61–90 天", b90], ["90 天以后 / 长期", bMore]].forEach(function(row){
+    var pct = Math.round(row[1] / total * 100);
+    html += '<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;color:#6b7a78">' +
+      '<span>' + row[0] + '</span><span style="font-variant-numeric:tabular-nums">' + money(row[1]) + ' 元 · ' + pct + '%</span></div>' +
+      '<div style="height:6px;background:#eef3f2;border-radius:6px;margin-top:4px;overflow:hidden">' +
+      '<div style="height:6px;width:' + pct + '%;background:#0f766e;border-radius:6px"></div></div></div>';
+  });
+  html += '<div class="hint">30 天内到期的部分要提前提醒患者来用；到期作废会在流水里留痕，不计为收入。</div></div>';
+
+  html += '<div class="card"><h2>风控三闸（当前生效值）</h2><div class="kv">' +
+    '<div class="k">① 年度回馈上限</div><div class="v">' + (state.annualCap > 0 ? money(yuan(state.annualCap)) + ' 元 × 已推荐新客数（最少 1 位）' : '不设上限') + '</div>' +
+    '<div class="k">② 权益金有效期</div><div class="v">' + (state.expiryMonths > 0 ? state.expiryMonths + ' 个月' : '永久') + '</div>' +
+    '<div class="k">③ 单笔抵扣上限</div><div class="v">本次消费的 ' + state.maxRedeemPct + '%' + (state.capPerTxn > 0 ? '，且封顶 ' + money(yuan(state.capPerTxn)) + ' 元' : '') + '</div>' +
+    '<div class="k">抵扣范围</div><div class="v">全部项目，按当次消费金额自动匹配，最高 ' + state.maxRedeemPct + '%</div>' +
+    '</div><div class="hint">改这三项在「设置」页；白名单留空表示所有项目都能用权益金抵扣。</div></div>';
+
+  html += '<div class="footer-note">数据来自本机台账；口径为「实收现金」计发、按批次到期</div>';
+  view.innerHTML = html;
+}
+
+function renderSettings(){
+  var html = '<div class="card"><h2>规则设置</h2>' +
+    '<label>门诊名称</label><input type="text" id="setName" value="' + esc(state.clinic) + '">' +
+    '<label>门诊地址（印在会员卡上）</label><input type="text" id="setAddr" value="' + esc(state.clinicAddr || "") + '" placeholder="如 凤翔区盛世秦都步行街">' +
+    '<label>门诊电话（印在会员卡上）</label><input type="text" id="setTel" value="' + esc(state.clinicTel || "") + '" placeholder="如 15829872808">' +
+    '<label>消费回馈比例（% 进健康权益金）</label><input type="number" id="setCb" min="0" max="50" step="0.5" value="' + state.cashbackRate + '">' +
+    '<label>转介绍奖励比例（% of 被推荐人实付）</label><input type="number" id="setRef" min="0" max="50" step="0.5" value="' + state.referralRate + '">' +
+    '<label>转介绍奖励期</label><select id="setMode">' +
+      '<option value="year12"' + (state.referralMode === "year12" ? " selected" : "") + '>新客到院后 12 个月内（推荐）</option>' +
+      '<option value="first"' + (state.referralMode === "first" ? " selected" : "") + '>仅新客首次消费</option>' +
+      '<option value="always"' + (state.referralMode === "always" ? " selected" : "") + '>长期有效（不限制）</option></select>' +
+    '<label>年度回馈上限（0 = 不设上限，当前口径）</label><input type="number" id="setAnnualCap" min="0" step="100" value="' + state.annualCap + '">' +
+    '<div class="hint">填 0 表示权益金账户不封顶；如临时想控成本，填基数后按“基数 × 已推荐新客数（最少 1 位）”封顶。</div>' +
+    '<label>权益金有效期（月，0 = 永久有效）</label><input type="number" id="setExpiry" min="0" max="120" step="1" value="' + state.expiryMonths + '">' +
+    '<label>单笔最多抵扣比例（%，默认 50 = 最多抵本次消费的 50%）</label><input type="number" id="setCap" min="0" max="100" step="5" value="' + state.maxRedeemPct + '">' +
+    '<label>单笔抵扣封顶金额（元，0 = 不封顶）</label><input type="number" id="setCapTxn" min="0" step="100" value="' + (state.capPerTxn || 0) + '">' +
+    '<div class="hint">两道闸同时生效、取更小的：50% 与封顶金额。例：消费 2 万，50% 是 10000，但封顶 3000，只能抵 3000。</div>' +
+    '<div class="hint">抵扣额按当次消费金额自动匹配，最高不超过 ' + state.maxRedeemPct + '%；任何项目都可用权益金抵扣。抵扣掉的部分不再计回馈。</div>' +
+    '<div class="hint">改比例只影响之后的记录；有效期只影响之后新入账的批次，已入账的批次保留原到期日。</div>' +
+    '<button class="btn block" data-act="saveSettings" style="margin-top:12px">保存设置</button></div>';
+
+  html += '<div class="card"><h2>数据（每周备份一次）</h2>' +
+    '<div class="hint" style="margin-top:0">数据只存在这台设备的浏览器里。换设备、清缓存、换浏览器都会看不到旧数据，请定期导出备份。</div>' +
+    '<div class="row" style="flex-wrap:wrap;margin-top:10px">' +
+    '<button class="btn ghost small" data-act="exportJson">导出备份（JSON）</button>' +
+    '<button class="btn gray small" data-act="importJson">导入备份</button>' +
+    '<button class="btn gray small" data-act="exportMembersCsv">导出会员（CSV）</button>' +
+    '<button class="btn gray small" data-act="exportTxnsCsv">导出流水（CSV）</button></div>' +
+    '<div class="row" style="margin-top:14px"><button class="btn danger" data-act="clearAll">清空全部数据</button></div></div>';
+
+  html += '<div class="card"><h2>规则与合规（请读完再上线）</h2><div class="doc">' +
+    '<p><b>1. 回馈怎么算。</b>按「实收现金」：消费实付 × ' + state.cashbackRate + '% → 本人权益金；新客在到院后 12 个月内每笔实付 × ' +
+      state.referralRate + '% → 推荐人权益金，同时新客本人照样拿 ' + state.cashbackRate + '%。用权益金抵扣的部分不再计回馈，避免循环返。</p>' +
+    '<p><b>2. 账户不设上限。</b>健康权益金账户不封顶，消费回馈与转介绍奖励都进这一个账户、按同一规则结算；如临时想控成本，可在设置里填基数，按“基数 × 已推荐新客数（最少 1 位）”封顶，超出部分不入账并留痕。</p>' +
+    '<p><b>3. 有效期。</b>' + (state.expiryMonths > 0 ? '每笔入账 ' + state.expiryMonths + ' 个月后到期，先到期先扣，过期作废。' : '当前设为永久有效。') +
+      '开卡时务必口头告知患者，卡片上也印了。</p>' +
+    '<p><b>4. 权益金怎么用。</b>不可提现、不可转让、不找零，只能在本门诊诊疗消费中抵扣；本人可用，也可授权给指定家人（孩子、父母）的消费抵扣。<b>一次消费只能用一个人的余额</b>——自己的和自己的、自己的和家人的，都不能合并叠加使用；余额不够抵扣的部分按现金结算。</p>' +
+    '<p><b>4.1 推荐关系锁定。</b>新客登记时绑定推荐人，需让患者报出推荐人手机号后四位核对，<b>绑定后不可更改</b>；如属录错，只能导出备份、改 JSON 后重新导入纠正。</p>' +
+    '<p><b>4.2 指定用户可查。</b>被授权人用他人权益金抵扣时，双方账户流水都会留痕：出让方记“为他人代付”，使用方记“使用他人权益金 + 金额 + 项目”。收款时需在「抵扣来源」里选定唯一一个账户，系统不做合并。</p>' +
+    '<p><b>5. 别做成预付卡。</b>本方案是“消费后回馈”，不收预付款，不涉及预付资金监管。若做“充 1000 送 200”，属于预付性质，需另定退款规则，风险明显变大。</p>' +
+    '<p><b>6. 对外措辞。</b>写“会员消费回馈”“健康权益金”，不写“返现金”“介绍患者给提成”；只做一级转介绍，不做多级分销；不与具体诊疗项目、疗效绑定承诺。</p>' +
+    '<p><b>7. 医保与廉洁底线。</b>医保结算部分不参与回馈与奖励；不因介绍患者给医务人员个人回扣（《医疗机构工作人员廉洁从业九项准则》明确禁止）。</p>' +
+    '</div></div>';
+
+  html += '<div class="card"><h2>怎么用（单机版）</h2><div class="doc">' +
+    '<p><b>第一步（今天就能用）：</b>把这一个文件拷到收款台电脑，用 Chrome / Edge 双击打开，固定在收款台；也可拖到桌面生成快捷方式。</p>' +
+    '<p><b>第二步（给患者看余额、发会员卡）：</b>「查余额」页输入手机号给患者看；会员详情里点「存图发微信」生成会员卡图片（深绿+金色，含地址电话，不显示余额），手机长按保存或电脑下载后发给患者。</p>' +
+    '<p><b>第三步（数据安全）：</b>数据只存在这台电脑的浏览器里。每周五点「导出备份」存 U 盘或微信收藏；换电脑时在新电脑导入备份即可继续。</p>' +
+    '<p><b>关于卡上二维码：</b>双击本地打开（地址栏是 file://）时不会生成二维码；把这个文件上传到任意免费静态托管后，用网址打开，卡上才会出现“扫码保存会员卡到手机”的二维码。</p>' +
+    '</div></div>';
+  html += '<div id="cloudCard">' + cloudCardHtml() + '</div>';
+  html += '<div class="footer-note">单机版：数据只在本机浏览器，不联网、无账号；请每周导出 JSON 备份</div>';
+  view.innerHTML = html;
+}
+
+/* ---------- 弹窗 ---------- */
+var modalBg = document.getElementById("modalBg");
+var modal = document.getElementById("modal");
+function showModal(html){ modal.innerHTML = html; modalBg.classList.add("show"); }
+function closeModal(){ modalBg.classList.remove("show"); modal.innerHTML = ""; }
+modalBg.addEventListener("click", function(e){ if (e.target === modalBg) closeModal(); });
+
+function newMemberModal(prefillRef){
+  showModal('<button class="close" data-act="closeModal">✕</button><h3>新建会员</h3>' +
+    '<label>姓名</label><input type="text" id="nmName" placeholder="患者姓名">' +
+    '<label>手机号</label><input type="tel" id="nmPhone" inputmode="numeric" placeholder="11 位手机号">' +
+    '<label>推荐人（会员号 / 手机号，可留空）</label><input type="text" id="nmRef" value="' + esc(prefillRef || "") + '" placeholder="如 20261215-0001">' +
+    '<label>推荐人手机号后四位（让患者报一遍，核对用）</label><input type="tel" id="nmRefTail" inputmode="numeric" maxlength="4" placeholder="4 位数字，如 5678">' +
+    '<div class="hint">任何人都可以加入，推荐人可留空；会员号按“日期 + 4 位序号”自动生成（如 20261215-0001）。填了推荐人就必须填后四位核对，对不上存不了；推荐人绑定后不可更改。TA 之后 12 个月内的实付按 ' + state.referralRate + '% 回馈给老患者。</div>' +
+    '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:12.5px;color:#3d4b49">' +
+      '<input type="checkbox" id="nmConsent" style="width:18px;height:18px;margin-top:2px;flex:0 0 18px">' +
+      '<span>患者已同意：记录推荐关系、把消费金额用于健康权益金回馈与结算（含健康信息处理）。</span></label>' +
+    '<button class="btn block" data-act="submitMember" style="margin-top:14px">保存并成为会员</button>');
+}
+function bindRefModal(id){
+  var m = byId(id);
+  if (m.refBy){
+    var rf = byId(m.refBy);
+    showModal('<button class="close" data-act="closeModal">✕</button><h3>推荐人已绑定</h3>' +
+      '<div class="hint" style="margin-top:0">' + esc(m.name) + ' 的推荐人是 ' +
+      esc(rf ? rf.name + "（" + rf.no + "）" : "已删除会员") + '，<b>绑定后不可更改</b>。</div>' +
+      '<button class="btn block" data-act="closeModal" style="margin-top:14px">知道了</button>');
+    return;
+  }
+  showModal('<button class="close" data-act="closeModal">✕</button><h3>绑定推荐人</h3>' +
+    '<div class="hint" style="margin-top:0">给 ' + esc(m.name) + '（' + esc(m.no) + '）指定推荐人。' +
+    '<b>绑定后不可更改，请核对会员号再保存。</b>奖励期从 TA 入会日算 12 个月。</div>' +
+    '<label>推荐人会员号 / 手机号</label><input type="text" id="brRef" placeholder="如 20261215-0001">' +
+    '<label>推荐人手机号后四位（核对用）</label><input type="tel" id="brTail" inputmode="numeric" maxlength="4" placeholder="4 位数字">' +
+    '<button class="btn block" data-act="submitRef" data-id="' + id + '" style="margin-top:14px">确认绑定</button>');
+}
+function adjustModal(id){
+  var m = byId(id);
+  showModal('<button class="close" data-act="closeModal">✕</button><h3>手动调整权益金</h3>' +
+    '<div class="hint" style="margin-top:0">当前 ' + money(balOf(m)) + ' 元。正数增加（按当前有效期生成新批次）、负数扣减。</div>' +
+    '<label>调整金额（元，可填负数）</label><input type="number" id="adAmt" step="0.01" placeholder="如 50 或 -20">' +
+    '<label>原因（必填，会写进流水）</label><input type="text" id="adNote" placeholder="如 开业赠送 / 记错冲正">' +
+    '<button class="btn block" data-act="submitAdjust" data-id="' + id + '" style="margin-top:14px">确认调整</button>');
+}
+function grantModal(id){
+  var m = byId(id);
+  showModal('<button class="close" data-act="closeModal">✕</button><h3>授权他人使用我的权益金</h3>' +
+    '<div class="hint" style="margin-top:0">授权后，对方在自己的诊疗消费中可抵扣我的权益金（常用于孩子、父母）。可随时撤销。</div>' +
+    '<label>对方会员号 / 手机号</label><input type="text" id="grTo" placeholder="如 20251215-0003">' +
+    '<label>限额（元，0 或留空 = 不限）</label><input type="number" id="grLimit" step="0.01" min="0" placeholder="如 500">' +
+    '<button class="btn block" data-act="submitGrant" data-id="' + id + '" style="margin-top:14px">确认授权</button>' +
+    '<div class="hint">建议设限额，避免一次被扣空。</div>');
+}
+
+function rr(g,x,y,w,h,r){
+  g.beginPath();
+  g.moveTo(x+r,y); g.lineTo(x+w-r,y); g.quadraticCurveTo(x+w,y,x+w,y+r);
+  g.lineTo(x+w,y+h-r); g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  g.lineTo(x+r,y+h); g.quadraticCurveTo(x,y+h,x,y+h-r);
+  g.lineTo(x,y+r); g.quadraticCurveTo(x,y,x+r,y); g.closePath();
+}
+var cardUrlCache = "";
+function b64e(str){
+  var u = unescape(encodeURIComponent(str));
+  return btoa(u).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64d(t){
+  var x = String(t).replace(/-/g,"+").replace(/_/g,"/");
+  while (x.length % 4) x += "=";
+  return decodeURIComponent(escape(atob(x)));
+}
+function cardSpec(m){
+  return {clinic: state.clinic, addr: state.clinicAddr || "", tel: state.clinicTel || "",
+    name: m.name, no: m.no, phone: m.phone || "",
+    cb: state.cashbackRate, cap: state.maxRedeemPct, capTxn: state.capPerTxn, exp: state.expiryMonths};
+}
+function specFromPayload(o){
+  return {clinic: o.k || "苏小卫口腔诊所", addr: o.a || "", tel: o.t || "",
+    name: o.n || "", no: o.i || "", phone: "",
+    cb: o.r || 20, cap: o.p || 50, capTxn: o.c || 3000, exp: o.e || 24};
+}
+function cardLink(spec){
+  var base = String(location.href || "").split("#")[0];
+  if (!/^https?:/i.test(base)) return "";
+  var o = {k: spec.clinic, n: spec.name, i: spec.no, a: spec.addr, t: spec.tel,
+           r: spec.cb, p: spec.cap, c: spec.capTxn, e: spec.exp};
+  return base + "#c=" + b64e(JSON.stringify(o));
+}
+function drawCard(spec){
+  var W = 960, H = 600;
+  var cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  var g = cv.getContext("2d");
+  var F = '"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+  var GOLD = "#f6d27a";
+
+  var bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#08312f"); bg.addColorStop(0.5, "#0f6058"); bg.addColorStop(1, "#062a28");
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  var rg = g.createRadialGradient(W * 0.85, H * 0.08, 10, W * 0.85, H * 0.08, 470);
+  rg.addColorStop(0, "rgba(246,210,122,0.22)"); rg.addColorStop(1, "rgba(246,210,122,0)");
+  g.fillStyle = rg; g.fillRect(0, 0, W, H);
+
+  g.strokeStyle = "rgba(246,210,122,0.62)"; g.lineWidth = 2.5;
+  rr(g, 28, 28, W - 56, H - 56, 28); g.stroke();
+  g.strokeStyle = "rgba(255,255,255,0.10)"; g.lineWidth = 1;
+  rr(g, 40, 40, W - 80, H - 80, 22); g.stroke();
+
+  g.textBaseline = "top";
+  g.fillStyle = "#ffffff"; g.font = "700 36px " + F;
+  g.fillText(spec.clinic, 68, 62);
+  g.fillStyle = GOLD; g.font = "600 18px " + F;
+  g.fillText("健 康 权 益 金 会 员 卡", 68, 110);
+
+  g.fillStyle = "#ffffff"; g.font = "800 66px " + F;
+  g.fillText(spec.name, 64, 158);
+
+  g.fillStyle = GOLD; g.font = "600 27px " + F;
+  g.fillText(spec.no, 68, 248);
+  if (spec.phone){
+    g.fillStyle = "rgba(255,255,255,0.58)"; g.font = "500 21px " + F;
+    g.fillText(String(spec.phone).replace(/^(\d{3})\d{4}(\d{0,4})$/, "$1****$2"), 68, 288);
+  }
+
+  g.strokeStyle = "rgba(246,210,122,0.28)"; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(68, 338); g.lineTo(696, 338); g.stroke();
+
+  g.fillStyle = "rgba(255,255,255,0.76)"; g.font = "500 18px " + F;
+  g.fillText("地址：" + (spec.addr || "—"), 68, 354);
+  g.fillText("电话：" + (spec.tel || "—"), 68, 384);
+
+  g.fillStyle = GOLD; g.font = "700 24px " + F;
+  g.fillText("请到诊所前台查询余额与有效期", 68, 432);
+  g.fillStyle = "rgba(255,255,255,0.52)"; g.font = "400 16px " + F;
+  g.fillText("本卡为会员身份凭证，不显示余额；权益金以门店系统记录为准", 68, 466);
+
+  g.fillStyle = "rgba(255,255,255,0.62)"; g.font = "400 17px " + F;
+  g.fillText("仅限本店诊疗抵扣 · 不可提现 · 不可转让 · 可授权家人使用", 68, 512);
+  g.fillText("消费实付返 " + spec.cb + "% · 单笔最高抵扣 " + spec.cap + "%（封顶 " + money(yuan(spec.capTxn)) + " 元）· 有效期 " + spec.exp + " 个月", 68, 540);
+
+  // 二维码
+  var link = cardLink(spec);
+  var qx = 748, qy = 196, box = 168, quiet = 10;
+  g.fillStyle = "#ffffff"; g.fillRect(qx, qy, box, box);
+  g.strokeStyle = "rgba(246,210,122,0.45)"; g.lineWidth = 1; g.strokeRect(qx + 0.5, qy + 0.5, box - 1, box - 1);
+  if (link){
+    try{
+      var qr = qrcode(0, "M"); qr.addData(link); qr.make();
+      var n = qr.getModuleCount();
+      var cell = Math.floor((box - quiet * 2) / n);
+      var sz = cell * n;
+      var ox = qx + Math.floor((box - sz) / 2), oy = qy + Math.floor((box - sz) / 2);
+      g.fillStyle = "#0b2b2a";
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++){
+        if (qr.isDark(r, c)) g.fillRect(ox + c * cell, oy + r * cell, cell, cell);
+      }
+    }catch(e){}
+    g.fillStyle = "rgba(255,255,255,0.80)"; g.font = "500 14px " + F;
+    g.fillText("扫码保存会员卡到手机", qx + 4, qy + box + 12);
+  } else {
+    g.fillStyle = "rgba(255,255,255,0.55)"; g.font = "500 13px " + F;
+    g.fillText("部署到网址后", qx + 40, qy + 64);
+    g.fillText("此处显示二维码", qx + 34, qy + 84);
+  }
+  g.strokeStyle = "rgba(246,210,122,0.16)"; g.lineWidth = 1.5;
+  for (var i = 1; i <= 4; i++){ g.beginPath(); g.arc(800, 250, 44 * i, 0, Math.PI * 2); g.stroke(); }
+
+  return cv.toDataURL("image/png");
+}
+function cardPNG(m){ return drawCard(cardSpec(m)); }
+function showCardImage(id){
+  var m = byId(id);
+  if (!m) return;
+  cardUrlCache = cardPNG(m);
+  showModal('<button class="close" data-act="closeModal">✕</button><h3>会员卡（存手机用）</h3>' +
+    '<div class="hint" style="margin-top:0">手机上：长按图片 → 保存到相册，再发微信；电脑上：点下面按钮下载。卡上的二维码，患者自己扫也能把这张卡存进手机。</div>' +
+    '<img src="' + cardUrlCache + '" style="width:100%;border-radius:12px;display:block;box-shadow:0 6px 20px rgba(2,32,30,.12)">' +
+    '<button class="btn block" data-act="cardSave" style="margin-top:12px">下载图片</button>');
+}
+function isCardHash(){ return /^#c=/.test(String(location.hash || "")); }
+function renderCardPage(){
+  var nav = document.querySelector("nav"); if (nav) nav.style.display = "none";
+  var stats = document.querySelector("header .stats"); if (stats) stats.style.display = "none";
+  var o = null;
+  try{ o = JSON.parse(b64d(location.hash.slice(3))); }catch(e){ o = null; }
+  if (!o){
+    view.innerHTML = '<div class="card"><h2>链接已失效</h2><div class="hint">请让前台重新生成会员卡。</div></div>';
+    return;
+  }
+  var spec = specFromPayload(o);
+  var url = drawCard(spec);
+  view.innerHTML = '<div class="card"><h2>' + esc(spec.name) + ' 的健康权益金会员卡</h2>' +
+    '<div class="hint" style="margin-top:0">长按图片保存到相册；也可点下面的按钮保存。</div>' +
+    '<img src="' + url + '" style="width:100%;border-radius:14px;display:block;box-shadow:0 8px 24px rgba(2,32,30,.12)">' +
+    '<a class="btn block" style="margin-top:12px;text-align:center;text-decoration:none;display:block" download="会员卡-' + esc(spec.name) + '.png" href="' + url + '">保存会员卡到手机</a>' +
+    '<div class="hint">余额与有效期请到诊所前台查询；本卡仅作会员身份凭证。</div></div>' +
+    '<div class="footer-note">仅限本店抵扣 · 不可提现</div>';
+}
+function printCard(id){
+  var m = byId(id);
+  if (!m) return;
+  var soon = expiringSoon(m, 30);
+  var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>健康权益金卡</title>' +
+    '<style>body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;margin:0;padding:24px;background:#fff}' +
+    '.card{width:340px;border:2px solid #0f766e;border-radius:16px;padding:20px;margin:0 auto}' +
+    'h1{font-size:17px;margin:0 0 2px;color:#0b5d57} .sub{font-size:11px;color:#6b7a78;margin-bottom:16px}' +
+    '.name{font-size:22px;font-weight:800;margin:6px 0} .no{font-size:13px;color:#0f766e;letter-spacing:1px}' +
+    '.bal{font-size:30px;font-weight:800;color:#a16207;margin-top:14px} .lb{font-size:11px;color:#6b7a78}' +
+    '.soon{font-size:10.5px;color:#b45309;margin-top:4px}' +
+    '.rule{font-size:10.5px;color:#6b7a78;line-height:1.65;margin-top:16px;border-top:1px dashed #b9dcd6;padding-top:10px}' +
+    '@media print{body{padding:0}}</style></head><body><div class="card">' +
+    '<h1>' + esc(state.clinic) + '</h1><div class="sub">健康权益金卡 · 消费回馈</div>' +
+    '<div class="name">' + esc(m.name) + '</div><div class="no">' + esc(m.no) + ' ｜ ' + esc(m.phone) + '</div>' +
+    '<div class="bal">' + money(balOf(m)) + '<span style="font-size:15px"> 元</span></div><div class="lb">当前可用权益金</div>' +
+    (soon.amt > 0 ? '<div class="soon">其中 ' + money(soon.amt) + ' 元将于 ' + dateOnly(soon.at) + ' 到期</div>' : '') +
+    '<div class="rule">· 消费实付按 ' + state.cashbackRate + '% 回馈，计入本卡<br>' +
+    '· 老带新：朋友登记时报本卡编号，朋友 12 个月内的实付 ' + state.referralRate + '% 回馈给你<br>' +
+    '· 权益金不可提现、不可转让、不找零<br>' +
+    '· 仅限本门诊诊疗消费抵扣，可授权家人使用<br>' +
+    (state.expiryMonths > 0 ? '· 每笔入账 ' + state.expiryMonths + ' 个月内有效，先到期先扣<br>' : '') +
+    (state.annualCap > 0 ? '· 年度回馈上限：每成功推荐 1 位新客 +' + money(yuan(state.annualCap)) + ' 元<br>' : '') +
+    '· 单笔最多抵扣本次消费的 ' + state.maxRedeemPct + '%' + (state.capPerTxn > 0 ? '，单笔封顶 ' + money(yuan(state.capPerTxn)) + ' 元' : '') + '<br>' +
+    '· 最终解释权归本门诊</div></div></body></html>';
+  var f = document.createElement("iframe");
+  f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;";
+  document.body.appendChild(f);
+  var d = f.contentWindow.document;
+  d.open(); d.write(html); d.close();
+  setTimeout(function(){
+    try { f.contentWindow.focus(); f.contentWindow.print(); }
+    catch(e){ alert("当前浏览器阻止了打印，可用截图代替。"); }
+    setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 60000);
+  }, 300);
+}
+
+/* ---------- 导出 ---------- */
+function download(name, text, mime){
+  var blob = new Blob([text], {type: mime || "text/plain;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function csvCell(v){ return '"' + String(v == null ? "" : v).replace(/"/g,'""') + '"'; }
+function exportMembersCsv(){
+  var rows = [["会员号","姓名","手机号","推荐人","权益金(元)","累计消费(元)","累计回馈(元)","转介绍奖励(元)","本年度已获(元)","加入时间"]];
+  state.members.forEach(function(m){
+    var ref = m.refBy ? byId(m.refBy) : null;
+    rows.push([m.no, m.name, m.phone, ref ? ref.no : "", money(balOf(m)), money(m.spentTotal),
+      money(m.cashbackTotal), money(m.referralTotal||0), money(grantedThisYear(m)), fmt(m.createdAt)]);
+  });
+  download("会员清单_" + Date.now() + ".csv", "\ufeff" + rows.map(function(r){ return r.map(csvCell).join(","); }).join("\n"), "text/csv;charset=utf-8");
+}
+function exportTxnsCsv(){
+  var rows = [["时间","会员号","姓名","类型","金额(元)","操作后权益金(元)","说明"]];
+  state.txns.forEach(function(t){
+    var m = byId(t.memberId) || {no:"", name:""};
+    rows.push([fmt(t.at), m.no, m.name, TYPE[t.type] || t.type, money(t.amount), money(t.balanceAfter), t.note || ""]);
+  });
+  download("消费流水_" + Date.now() + ".csv", "\ufeff" + rows.map(function(r){ return r.map(csvCell).join(","); }).join("\n"), "text/csv;charset=utf-8");
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-act]");
+  if (!btn) return;
+  var act = btn.getAttribute("data-act");
+  var id = btn.getAttribute("data-id");
+
+  if (act === "newMember"){ newMemberModal(""); return; }
+  if (act === "closeModal"){ closeModal(); return; }
+  if (act === "pick"){ paySel = id; paySrc = "self"; renderPay(); return; }
+  if (act === "openMember"){ openMember(id); return; }
+  if (act === "printCard"){ printCard(id); return; }
+  if (act === "cardImg"){ showCardImage(id); return; }
+  if (act === "cardSave"){
+    var a = document.createElement("a");
+    a.href = cardUrlCache;
+    a.download = "会员卡-" + (byId(paySel) ? byId(paySel).name : "") + ".png";
+    document.body.appendChild(a); a.click(); a.remove();
+    return;
+  }
+  if (act === "bindRef"){ bindRefModal(id); return; }
+  if (act === "adjust"){ adjustModal(id); return; }
+  if (act === "openGrant"){ grantModal(id); return; }
+  if (act === "refMode"){ refMode = btn.getAttribute("data-v"); renderReferral(); return; }
+  if (act === "doCheck"){
+    var q = byNoOrPhone(document.getElementById("ckInput").value);
+    checkText = document.getElementById("ckInput").value;
+    if (!q){ checkResult = null; renderCheck(); alert("没找到这个手机号或会员号"); return; }
+    checkResult = q.id; renderCheck(); return;
+  }
+  if (act === "revokeGrant"){
+    var mid = btn.getAttribute("data-mid");
+    if (!confirm("撤销后对方不能再抵扣你的权益金，已抵扣的不退回。确定撤销？")) return;
+    revokeGrant(id); openMember(mid); render(); return;
+  }
+  if (act === "submitMember"){
+    var ck = document.getElementById("nmConsent");
+    if (!ck || !ck.checked){ alert("请先勾选“患者已同意记录推荐关系与信息处理”，再保存。"); return; }
+    var r = addMember(document.getElementById("nmName").value, document.getElementById("nmPhone").value,
+      document.getElementById("nmRef").value, document.getElementById("nmRefTail").value);
+    if (!r.ok){ alert(r.msg); return; }
+    closeModal(); paySel = r.member.id; go("pay"); return;
+  }
+  if (act === "submitRef"){
+    var r2 = setRef(id, document.getElementById("brRef").value, document.getElementById("brTail").value);
+    if (!r2.ok){ alert(r2.msg); return; }
+    closeModal(); openMember(id); render(); return;
+  }
+  if (act === "submitAdjust"){
+    var v = document.getElementById("adAmt").value;
+    var note = document.getElementById("adNote").value;
+    if (!String(note).trim()){ alert("请填写调整原因"); return; }
+    var cents = yuan(v);
+    if (!cents){ alert("请填写非 0 的调整金额"); return; }
+    var r3 = adjustBalance(id, cents, note);
+    if (!r3.ok){ alert(r3.msg); return; }
+    closeModal(); openMember(id); render(); return;
+  }
+  if (act === "submitGrant"){
+    var lim = yuan(document.getElementById("grLimit").value || 0);
+    if (lim < 0){ alert("限额不能为负"); return; }
+    var r4 = addGrant(id, document.getElementById("grTo").value, lim);
+    if (!r4.ok){ alert(r4.msg); return; }
+    closeModal(); openMember(id); render();
+    alert("已授权给 " + r4.to.name + (r4.updated ? "（已更新限额）" : ""));
+    return;
+  }
+  if (act === "confirmSpend"){
+    if (!paySel){ alert("请先选择会员"); return; }
+    var amount = yuan(payAmountText || 0);
+    if (amount <= 0){ alert("请填写消费金额"); return; }
+    var res = commitSpend(paySel, payItemText, amount, yuan(payRedeemText || 0), paySrc);
+    if (!res.ok){ alert(res.msg); return; }
+    var msg = "已记账：" + res.member.name + "\n消费 " + money(amount) + " 元，实收 " + money(res.cash) + " 元" +
+      "\n本人回馈 +" + money(res.cashback) + " 元，权益金余额 " + money(balOf(res.member)) + " 元";
+    if (res.cashbackCapped) msg += "\n（本人已达年度回馈上限，超出部分未入账）";
+    if (res.redeemTotal > 0) msg += "\n抵扣 " + money(res.redeemTotal) + " 元（" + res.used.map(function(u){ return u.name + " " + money(u.amount); }).join("、") + "）";
+    if (res.ref && res.reward > 0) msg += "\n推荐人 " + res.ref.name + " 得 +" + money(res.reward) + " 元";
+    if (res.ref && res.refCapped) msg += "\n（推荐人已达年度上限，超出部分未入账）";
+    if (res.skipped) msg += "\n推荐人本次不返（不在奖励期内或规则为仅首单）";
+    alert(msg);
+    paySel = res.member.id;
+    payItemText = ""; payAmountText = ""; payRedeemText = ""; paySearchText = "";
+    renderPay(); return;
+  }
+  if (act === "saveSettings"){
+    if (isRO()){ alert("本机为只读设备（查看用）：请到记账电脑上修改规则"); return; }
+    var nm = document.getElementById("setName").value.trim();
+    var cb = parseFloat(document.getElementById("setCb").value);
+    var rf = parseFloat(document.getElementById("setRef").value);
+    var mode = document.getElementById("setMode").value;
+    var cap = parseFloat(document.getElementById("setCap").value);
+    var capTxn = parseFloat(document.getElementById("setCapTxn").value);
+    var ac = parseFloat(document.getElementById("setAnnualCap").value);
+    var ex = parseFloat(document.getElementById("setExpiry").value);
+    if (nm) state.clinic = nm;
+    var ad = document.getElementById("setAddr"); if (ad) state.clinicAddr = ad.value.trim();
+    var tl = document.getElementById("setTel"); if (tl) state.clinicTel = tl.value.trim();
+    if (!isNaN(cb) && cb >= 0 && cb <= 50) state.cashbackRate = cb;
+    if (!isNaN(rf) && rf >= 0 && rf <= 50) state.referralRate = rf;
+    if (mode === "year12" || mode === "first" || mode === "always") state.referralMode = mode;
+    if (!isNaN(cap) && cap >= 0 && cap <= 100) state.maxRedeemPct = cap;
+    if (!isNaN(capTxn) && capTxn >= 0) state.capPerTxn = capTxn;
+    if (!isNaN(ac) && ac >= 0) state.annualCap = ac;
+    if (!isNaN(ex) && ex >= 0 && ex <= 120) state.expiryMonths = ex;
+    save(); render(); alert("已保存"); return;
+  }
+  if (act === "exportJson"){
+    download("健康权益金台账备份_" + new Date().toISOString().slice(0,10) + ".json", JSON.stringify(state, null, 2), "application/json");
+    return;
+  }
+  if (act === "importJson"){
+    if (isRO()){ alert("本机为只读设备（查看用）：请到记账电脑上导入备份"); return; }
+    var inp = document.createElement("input");
+    inp.type = "file"; inp.accept = ".json,application/json";
+    inp.onchange = function(){
+      var f = inp.files[0];
+      if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function(){
+        try{
+          var s = JSON.parse(fr.result);
+          if (!s || !s.members || !s.txns) throw new Error("文件格式不对");
+          if (!confirm("导入将覆盖当前全部数据（当前 " + state.members.length + " 位会员），确定继续？")) return;
+          state = migrate(s); save(); paySel = null; checkResult = null; render();
+          alert("已导入 " + state.members.length + " 位会员");
+        }catch(err){ alert("导入失败：" + err.message); }
+      };
+      fr.readAsText(f);
+    };
+    inp.click(); return;
+  }
+  if (act === "exportMembersCsv"){ exportMembersCsv(); return; }
+  if (act === "exportTxnsCsv"){ exportTxnsCsv(); return; }
+  if (act === "clearAll"){
+    if (isRO()){ alert("本机为只读设备（查看用）：请到记账电脑上操作"); return; }
+    var t = prompt("这是不可恢复的操作。输入「清空」两个字确认删除全部会员、授权与流水：");
+    if (t !== "清空") return;
+    state = blank(); save(); paySel = null; checkResult = null; render(); alert("已清空"); return;
+  }
+});
+
+document.querySelectorAll("nav button").forEach(function(b){
+  b.addEventListener("click", function(){ go(b.getAttribute("data-tab")); });
+});
+
+/* 启动 */
+render();
+if (!state.members.length){
+  setTimeout(function(){
+    showModal('<button class="close" data-act="closeModal">✕</button><h3>先登记第一位会员</h3>' +
+      '<div class="doc"><p>流程三步：<b>登记会员 → 收款时点一下 → 权益金自动入账</b>。</p>' +
+      '<p>本人实付回 ' + state.cashbackRate + '%；新客填了推荐人，TA 12 个月内的实付再回 ' + state.referralRate + '% 给老患者。</p>' +
+      '<p>权益金不可提现、仅限本店抵扣' + (state.expiryMonths > 0 ? '，' + state.expiryMonths + ' 个月未用会过期' : '') + '，也可授权给家人用。</p></div>' +
+      '<button class="btn block" data-act="newMember">开始登记</button>');
+  }, 300);
+}
+
+/* ==================== 云同步（Supabase，可选） ==================== */
+var SB = (function(){
+  var CFG_KEY = "sxw_sb_cfg_v1", SESS_KEY = "sxw_sb_sess_v1";
+  var cfg = {}, sess = null, timer = null;
+  try { cfg = JSON.parse(localStorage.getItem(CFG_KEY)) || {}; } catch(e){ cfg = {}; }
+  try { sess = JSON.parse(localStorage.getItem(SESS_KEY)) || null; } catch(e){ sess = null; }
+
+  function base(){ return String(cfg.url || "").replace(/\/+$/, ""); }
+  function ready(){ return !!(cfg.url && cfg.key); }
+  function logged(){ return !!(sess && sess.access_token); }
+  function email(){ return (sess && sess.user && sess.user.email) || ""; }
+  function setCfg(u, k){
+    cfg.url = String(u || "").trim(); cfg.key = String(k || "").trim();
+    try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch(e){}
+  }
+  function setSess(s){ sess = s; try { localStorage.setItem(SESS_KEY, JSON.stringify(s)); } catch(e){} }
+  function clearSess(){ sess = null; try { localStorage.removeItem(SESS_KEY); } catch(e){} }
+  function msg(j, code){ return (j && (j.error_description || j.msg || j.message)) || ("HTTP " + code); }
+
+  function login(em, pwd){
+    return fetch(base() + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { "apikey": cfg.key, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: em, password: pwd })
+    }).then(function(r){
+      return r.json().then(function(j){ if (!r.ok) throw new Error(msg(j, r.status)); setSess(j); return j; });
+    });
+  }
+  function refresh(){
+    if (!sess || !sess.refresh_token) return Promise.reject(new Error("登录已失效，请重新登录"));
+    return fetch(base() + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      headers: { "apikey": cfg.key, "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: sess.refresh_token })
+    }).then(function(r){
+      return r.json().then(function(j){
+        if (!r.ok){ clearSess(); throw new Error(msg(j, r.status)); }
+        setSess(j); return j;
+      });
+    });
+  }
+  function authFetch(url, opts, retried){
+    opts = opts || {};
+    opts.headers = Object.assign({}, opts.headers, {
+      "apikey": cfg.key, "Authorization": "Bearer " + (sess ? sess.access_token : cfg.key)
+    });
+    return fetch(url, opts).then(function(r){
+      if (r.status === 401 && !retried) return refresh().then(function(){ return authFetch(url, opts, true); });
+      return r;
+    });
+  }
+  function push(){
+    if (!ready()) return Promise.reject(new Error("还没填 Supabase 地址和 anon key"));
+    if (!logged()) return Promise.reject(new Error("还没登录员工账号"));
+    var payload = JSON.stringify([{ id: 1, data: state, updated_at: new Date().toISOString() }]);
+    return authFetch(base() + "/rest/v1/ledger?on_conflict=id", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal" },
+      body: payload
+    }).then(function(r){
+      if (!r.ok) return r.text().then(function(t){ throw new Error("推送失败 " + r.status + "：" + String(t).slice(0, 160)); });
+      return true;
+    });
+  }
+  function pull(){
+    if (!ready()) return Promise.reject(new Error("还没填 Supabase 地址和 anon key"));
+    if (!logged()) return Promise.reject(new Error("还没登录员工账号"));
+    return authFetch(base() + "/rest/v1/ledger?id=eq.1&select=data,updated_at", {}).then(function(r){
+      if (!r.ok) return r.text().then(function(t){ throw new Error("拉取失败 " + r.status + "：" + String(t).slice(0, 160)); });
+      return r.json();
+    }).then(function(rows){ return (rows && rows[0]) ? rows[0] : null; });
+  }
+  function card(phone, tail){
+    if (!ready()) return Promise.reject(new Error("该门诊还未开通在线查询"));
+    return fetch(base() + "/rest/v1/rpc/member_card", {
+      method: "POST",
+      headers: { "apikey": cfg.key, "Authorization": "Bearer " + cfg.key, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_phone: String(phone || "").trim(), p_tail: String(tail || "").trim() })
+    }).then(function(r){
+      if (!r.ok) return r.text().then(function(t){ throw new Error("查询失败 " + r.status + "：" + String(t).slice(0, 120)); });
+      return r.json();
+    });
+  }
+  var lastSync = "", lastErr = "";
+  function schedulePush(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      if (!ready() || !logged()) return;
+      push().then(function(){
+        lastSync = new Date().toTimeString().slice(0, 5); lastErr = "";
+        if (currentTab === "settings") renderCloudCard();
+      }).catch(function(e){
+        lastErr = e.message;
+        console.warn("云同步失败：", e.message);
+        if (currentTab === "settings") renderCloudCard();
+      });
+    }, 1500);
+  }
+  function lastAt(){ return lastSync; }
+  function lastErrf(){ return lastErr; }
+  return { cfg: cfg, ready: ready, logged: logged, email: email, setCfg: setCfg,
+           setSess: setSess, clearSess: clearSess, login: login, push: push, pull: pull,
+           card: card, schedulePush: schedulePush, lastAt: lastAt, lastErr: lastErrf };
+})();
+
+var __saveLocal = save;
+save = function(){ __saveLocal(); if (!isRO() && SB.ready() && SB.logged()) SB.schedulePush(); };
+var __renderAll = render;
+render = function(){ __renderAll(); if (currentTab === "settings") renderCloudCard(); };
+
+function cloudCardHtml(){
+  return ""; /* 单机版：不提供云同步，数据只在本机 */
+  if (typeof SB === "undefined" || !SB || !SB.cfg) return "";
+  return '<div class="card"><h2>云同步（患者可扫码自助查余额）</h2>' +
+    '<div class="hint" style="margin-top:0">先按《云同步配置指南》建好 Supabase 项目；填完地址与 key 点保存，再登录员工账号。</div>' +
+    '<label>Supabase 项目地址</label><input type="text" id="sbUrl" value="' + esc(SB.cfg.url || "") + '" placeholder="https://xxxx.supabase.co">' +
+    '<label>anon public key</label><input type="text" id="sbKey" value="' + esc(SB.cfg.key || "") + '" placeholder="eyJhbGciOi...">' +
+    '<div class="row" style="margin-top:10px;flex-wrap:wrap">' +
+      '<button class="btn gray small" data-act="sbSave">保存配置</button>' +
+      '<button class="btn gray small" data-act="sbPull">从云拉取</button></div>' +
+    '<label>员工邮箱</label><input type="text" id="sbEmail" value="' + esc(SB.email()) + '" placeholder="前台登录邮箱">' +
+    '<label>密码（仅这次登录用，不保存）</label><input type="password" id="sbPwd" placeholder="员工密码">' +
+    '<button class="btn block" data-act="sbLogin" style="margin-top:10px">' + (SB.logged() ? "重新登录" : "登录并开启自动同步") + '</button>' +
+    '<div class="hint" id="sbStatus">' + (SB.logged() ? "已登录：" + esc(SB.email()) : "未登录（此时只在本机记账）") + '</div>' +
+    '<div class="hint">' + (SB.logged()
+      ? '自动同步：<b>已开启</b>，每次记账后自动上传（约 2 秒），无需手动推送' +
+        (SB.lastErr() ? '；<span style="color:#c00">上次失败：' + esc(SB.lastErr()) + '，下次记账会自动重试</span>' : (SB.lastAt() ? '；上次成功 ' + esc(SB.lastAt()) : ''))
+      : '登录后自动开启同步，不再有手动推送按钮。') + '</div>' +
+    '<div class="hint">患者查询链接：本页网址后面加 <b>?q=1</b>，用草料二维码转成二维码贴前台。</div>' +
+    '<div style="margin-top:14px;border-top:1px solid #e6e6e6;padding-top:12px">' +
+    '<div class="hint" style="margin-top:0">本机用途：<b>' + (isRO() ? '只读（查看用，禁止记账与上传）' : '记账端（可登记与收款）') + '</b></div>' +
+    '<button class="btn ' + (isRO() ? 'gray' : 'ghost') + ' small" data-act="roSet">' + (isRO() ? '恢复本机为记账端' : '设为本机只读（手机查看用）') + '</button>' +
+    '<div class="hint">只读设备会隐藏「收款/会员/转介绍」三个页签，只能拉取查看，写入与上传都被拦截；此开关只影响本机，不动云端数据。</div></div></div>';
+}
+function renderCloudCard(){
+  var el = document.getElementById("cloudCard");
+  if (!el) return;
+  el.innerHTML = cloudCardHtml();
+}
+
+function isPatientMode(){ return location.search.indexOf("q=1") >= 0; }
+function enterPatientMode(){
+  var nav = document.querySelector("nav");
+  if (nav) nav.style.display = "none";
+  var stats = document.querySelector("header .stats");
+  if (stats) stats.style.display = "none";
+  view.innerHTML = '<div class="card"><h2>单机版不支持手机查询</h2>' +
+    '<div class="hint" style="margin-top:0">本版本数据只存在门店这台电脑的浏览器里，没有服务器，患者手机无法联网查看余额。</div>' +
+    '<div class="doc"><p><b>请改用这两种方式告知余额：</b></p>' +
+    '<p>① 前台电脑「查余额」页输入手机号，把屏幕给患者看，或点「存图」把会员卡图片发微信；<br>' +
+    '② 打印会员卡交给患者，卡上印有地址电话与抵扣规则，余额到店查询。</p>' +
+    '<p>如果以后想让患者扫码自助查，需要换成云同步版（见《云同步上线指南》）。</p></div></div>' +
+    '<div class="footer-note">仅限本店抵扣 · 不可转让</div>';
+}
+function patientResult(m){
+  var box = document.getElementById("pqResult");
+  if (!box) return;
+  if (!m){
+    box.innerHTML = '<div class="notice">没查到对应账户，请核对手机号与后四位，或联系前台。</div>';
+    return;
+  }
+  var bal = Number(m.balance || 0) / 100;
+  var soon = Number(m.expiringIn30 || 0) / 100;
+  box.innerHTML = '<div class="wallet"><div class="lb">健康权益金余额</div>' +
+    '<div class="big">' + bal.toFixed(2) + '<span>元</span></div>' +
+    '<div class="who">' + esc(m.name || "") + ' · ' + esc(m.no || "") + '</div>' +
+    '<div class="rule">仅限本店诊疗抵扣 · 可授权家人使用 · 余额实时可查</div></div>' +
+    (soon > 0 ? '<div class="notice" style="margin-top:10px">其中 ' + soon.toFixed(2) + ' 元 30 天内到期，请尽快使用。</div>' : '') +
+    '<div class="hint">如与前台不符，以门店台账为准。</div>';
+}
+
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-act]");
+  if (!b) return;
+  var act = b.getAttribute("data-act");
+
+  if (act === "roSet"){
+    if (!isRO()){
+      if (!confirm("设为本机只读后，这台设备将隐藏记账页签、禁止记账与上传，只能拉取查看。确定？")) return;
+      setRO(true); currentTab = "check"; render(); alert("本机已设为只读：记账页签已隐藏，只能查看（拉取）数据");
+    } else {
+      if (!confirm("恢复后本机可以记账，并会按“保存即同步”自动上传，覆盖云端。仅限记账电脑操作，确定？")) return;
+      setRO(false); currentTab = "settings"; render(); alert("本机已恢复为记账端");
+    }
+    return;
+  }
+  if (act === "sbSave"){
+    SB.setCfg(document.getElementById("sbUrl").value, document.getElementById("sbKey").value);
+    alert(SB.ready() ? "已保存配置，接着登录员工账号" : "地址或 key 为空，请检查");
+    return;
+  }
+  if (act === "sbLogin"){
+    var em = document.getElementById("sbEmail").value.trim();
+    var pw = document.getElementById("sbPwd").value;
+    if (!em || !pw){ alert("请填邮箱和密码"); return; }
+    if (!SB.ready()){ alert("请先保存 Supabase 地址和 key"); return; }
+    b.disabled = true;
+    SB.login(em, pw).then(function(){
+      return SB.push().then(function(){
+        alert("登录成功，已开启自动同步：本机台账已上传一次，之后每次记账自动同步，不再需要手动推送");
+      });
+    }).then(function(){ renderCloudCard(); })
+      .catch(function(err){ alert("登录或首次上传失败：" + err.message); })
+      .then(function(){ b.disabled = false; });
+    return;
+  }
+  if (act === "sbPull"){
+    if (!confirm("从云拉取会覆盖本机当前数据，确定继续？")) return;
+    SB.pull().then(function(row){
+      if (!row || !row.data){ alert("云端还没有台账：先在电脑上完成一次记账（会自动上传），再来拉取"); return; }
+      state = migrate(row.data);
+      __saveLocal(true); paySel = null; checkResult = null; render();
+      alert("已从云端拉取，共 " + state.members.length + " 位会员");
+    }).catch(function(err){ alert("拉取失败：" + err.message); });
+    return;
+  }
+  if (act === "pqGo"){
+    var ph = document.getElementById("pqPhone").value.trim();
+    var tl = document.getElementById("pqTail").value.trim();
+    if (!/^\d{6,15}$/.test(ph) || !/^\d{4}$/.test(tl)){ alert("请填写完整手机号和后四位"); return; }
+    if (!SB.ready()){ alert("该门诊还未开通在线查询，请联系前台"); return; }
+    b.disabled = true;
+    SB.card(ph, tl).then(function(m){ patientResult(m); })
+      .catch(function(err){ alert("查询失败：" + err.message); })
+      .then(function(){ b.disabled = false; });
+    return;
+  }
+});
+
+if (isCardHash()) renderCardPage(); else if (isPatientMode()) enterPatientMode();
+</script>
+</body>
+</html>
