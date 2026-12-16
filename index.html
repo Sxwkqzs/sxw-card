@@ -3519,7 +3519,8 @@ function specFromPayload(o){
 }
 function cardLink(spec){
   var base = String(location.href || "").split("#")[0];
-  if (!/^https?:/i.test(base)) return "";
+  /* 本地文件（file://）打开时，二维码指向门店线上地址，避免生成不出二维码 */
+  if (!/^https?:/i.test(base)) base = "https://sxwkqzs.github.io/sxw-card/";
   var o = {k: spec.clinic, n: spec.name, i: spec.no, a: spec.addr, t: spec.tel,
            r: spec.cb, p: spec.cap, c: spec.capTxn, e: spec.exp};
   return base + "#c=" + b64e(JSON.stringify(o));
@@ -3582,6 +3583,7 @@ function drawCard(spec){
   g.fillStyle = "#ffffff"; g.fillRect(qx, qy, box, box);
   g.strokeStyle = "rgba(246,210,122,0.45)"; g.lineWidth = 1; g.strokeRect(qx + 0.5, qy + 0.5, box - 1, box - 1);
   if (link){
+    var qrOk = false;
     try{
       var qr = qrcode(0, "M"); qr.addData(link); qr.make();
       var n = qr.getModuleCount();
@@ -3592,13 +3594,19 @@ function drawCard(spec){
       for (var r = 0; r < n; r++) for (var c = 0; c < n; c++){
         if (qr.isDark(r, c)) g.fillRect(ox + c * cell, oy + r * cell, cell, cell);
       }
-    }catch(e){}
+      qrOk = true;
+    }catch(e){ qrOk = false; }
+    if (!qrOk){
+      g.fillStyle = "#0b2b2a"; g.font = "500 13px " + F;
+      g.fillText("二维码生成失败", qx + 40, qy + 76);
+      g.fillText("请刷新页面重试", qx + 36, qy + 98);
+    }
     g.fillStyle = "rgba(255,255,255,0.80)"; g.font = "500 14px " + F;
     g.fillText("扫码保存会员卡到手机", qx + 4, qy + box + 12);
   } else {
-    g.fillStyle = "rgba(255,255,255,0.55)"; g.font = "500 13px " + F;
-    g.fillText("部署到网址后", qx + 40, qy + 64);
-    g.fillText("此处显示二维码", qx + 34, qy + 84);
+    g.fillStyle = "#0b2b2a"; g.font = "500 13px " + F;
+    g.fillText("未检测到网址", qx + 46, qy + 74);
+    g.fillText("请先上传到线上", qx + 42, qy + 96);
   }
   g.strokeStyle = "rgba(246,210,122,0.16)"; g.lineWidth = 1.5;
   for (var i = 1; i <= 4; i++){ g.beginPath(); g.arc(800, 250, 44 * i, 0, Math.PI * 2); g.stroke(); }
